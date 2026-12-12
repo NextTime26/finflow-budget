@@ -7,7 +7,7 @@ import type { Transaction } from './types'
 
 // Замени на свои ссылки
 const TELEGRAM = 'https://t.me/your_support'
-const VK = 'https://vk.com/your_group'
+const VK = https://vk.ru/chudo_ezoteriki
 
 type Goal = { id: string; name: string; target_amount: number; current_amount: number }
 export function Goals({ userId, currency }: { userId: string; currency: string }) {
