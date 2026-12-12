@@ -7,6 +7,9 @@ export const categories: Category[] = [
   { id: 'fun', name: 'Развлечения', icon: '🎮', color: '#F472B6', type: 'expense' },
   { id: 'health', name: 'Здоровье', icon: '💊', color: '#34D399', type: 'expense' },
   { id: 'salary', name: 'Зарплата', icon: '💼', color: '#34D399', type: 'income' },
+  { id: 'cafe', name: 'Кафе', icon: '☕', color: '#D9A066', type: 'expense' },
+  { id: 'subs', name: 'Подписки', icon: '🔁', color: '#38BDF8', type: 'expense' },
+  { id: 'side', name: 'Подработка', icon: '🧰', color: '#4ADE80', type: 'income' },
   { id: 'other', name: 'Другое', icon: '✨', color: '#94A3B8', type: 'expense' }
 ]
 export const initialTransactions: Transaction[] = [
