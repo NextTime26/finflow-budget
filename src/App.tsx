@@ -8,6 +8,9 @@ import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis } fro
 import { categories, debts, initialTransactions } from './data/demo'
 import { annuityPayment, debtAvalanche, debtSnowball, money } from './lib/finance'
 import type { Transaction, TxType } from './types'
+import { supabase, supabaseConfigured } from './lib/supabase'
+import type { Session } from '@supabase/supabase-js'
+import { useEffect } from 'react'
 
 type Page = 'home' | 'transactions' | 'analytics' | 'debts' | 'assistant'
 const nav = [
@@ -26,9 +29,63 @@ const chartData = [
 const fmtDate = (s: string) => new Date(s + 'T12:00:00').toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' })
 
 export default function App() {
+  const [session, setSession] = useState<Session | null>(null)
+  const [authReady, setAuthReady] = useState(false)
+  useEffect(() => {
+    if (!supabase) { setAuthReady(true); return }
+    supabase.auth.getSession().then(({ data }) => { setSession(data.session); setAuthReady(true) })
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, next) => setSession(next))
+    return () => listener.subscription.unsubscribe()
+  }, [])
+  if (!supabaseConfigured) return <AuthNotice />
+  if (!authReady) return <div className="auth-screen"><div className="auth-card">Загружаем FinFlow…</div></div>
+  if (!session) return <AuthScreen />
+  return <AppMain userId={session.user.id} email={session.user.email || ''} />
+}
+
+function AuthScreen() {
+  const [mode, setMode] = useState<'login'|'signup'>('signup')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [message, setMessage] = useState('')
+  const [busy, setBusy] = useState(false)
+  async function submit() {
+    if (!supabase || !email.trim() || password.length < 6) { setMessage('Укажи email и пароль минимум из 6 символов.'); return }
+    setBusy(true); setMessage('')
+    const result = mode === 'signup'
+      ? await supabase.auth.signUp({ email: email.trim(), password })
+      : await supabase.auth.signInWithPassword({ email: email.trim(), password })
+    setBusy(false)
+    setMessage(result.error?.message || (mode === 'signup' ? 'Аккаунт создан. Если включено подтверждение email — проверь почту.' : 'Входим…'))
+  }
+  return <div className="auth-screen"><div className="auth-card"><div className="brand-mark"><Wallet size={23}/></div><h1>FinFlow</h1><p>Твои деньги — под контролем</p><div className="segmented full"><button className={mode==='signup'?'selected':''} onClick={()=>setMode('signup')}>Регистрация</button><button className={mode==='login'?'selected':''} onClick={()=>setMode('login')}>Вход</button></div><label className="form-label">Email<input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label><label className="form-label">Пароль<input type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Минимум 6 символов"/></label><button className="primary full-button" disabled={busy} onClick={submit}>{busy?'Подождите…':mode==='signup'?'Создать аккаунт':'Войти'}</button>{message && <p className="auth-message">{message}</p>}<small>Данные хранятся в твоём защищённом аккаунте.</small></div></div>
+}
+function AuthNotice(){return <div className="auth-screen"><div className="auth-card"><h1>Нужно подключить Supabase</h1><p>Добавь VITE_SUPABASE_URL и VITE_SUPABASE_ANON_KEY в переменные окружения Vercel и пересобери проект.</p></div></div>}
+
+function AppMain({userId,email}:{userId:string;email:string}) {
   const [page, setPage] = useState<Page>('home')
   const [dark, setDark] = useState(true)
-  const [transactions, setTransactions] = useState(initialTransactions)
+  const [transactions, setTransactions] = useState<Transaction[]>([])
+  const [accountId, setAccountId] = useState<string | null>(null)
+  const [dbReady, setDbReady] = useState(false)
+  const [dbError, setDbError] = useState('')
+  useEffect(() => {
+    let active = true
+    async function load() {
+      if (!supabase) return
+      const { error: profileError } = await supabase.from('profiles').upsert({ id: userId, display_name: email.split('@')[0] }, { onConflict: 'id' })
+      if (profileError) { if(active){setDbError(profileError.message);setDbReady(true)}; return }
+      let { data: account } = await supabase.from('accounts').select('id').eq('owner_id', userId).eq('archived', false).limit(1).maybeSingle()
+      if (!account) { const created = await supabase.from('accounts').insert({ owner_id: userId, name: 'Основной счёт', currency: 'RUB' }).select('id').single(); account = created.data; if(created.error){if(active){setDbError(created.error.message);setDbReady(true)};return} }
+      const { data, error } = await supabase.from('transactions').select('id,title,amount,transaction_type,occurred_at,categories(name),accounts(name)').eq('owner_id', userId).order('occurred_at',{ascending:false}).limit(300)
+      if (!active) return
+      if (error) setDbError(error.message)
+      setAccountId(account.id)
+      setTransactions((data || []).map((r:any)=>({id:r.id,title:r.title,amount:Number(r.amount),type:r.transaction_type==='income'?'income':'expense',date:r.occurred_at,category:r.categories?.name || 'Другое',account:r.accounts?.name || 'Основной счёт'})))
+      setDbReady(true)
+    }
+    load(); return ()=>{active=false}
+  },[userId,email])
   const [modal, setModal] = useState(false)
   const [filter, setFilter] = useState<'all' | TxType>('all')
   const [query, setQuery] = useState('')
@@ -48,9 +105,15 @@ export default function App() {
   const filtered = transactions.filter(t => (filter === 'all' || t.type === filter) && (t.title + t.category).toLowerCase().includes(query.toLowerCase()))
   const payment = annuityPayment(Number(calcPrincipal), Number(calcRate), Number(calcMonths))
 
-  function addTransaction() {
-    if (!title.trim() || Number(amount) <= 0) return
-    setTransactions([{ id: crypto.randomUUID(), title, category, amount: Number(amount), type, date: new Date().toISOString().slice(0, 10), account: 'Основная карта' }, ...transactions])
+  async function addTransaction() {
+    if (!title.trim() || Number(amount) <= 0 || !supabase || !accountId) return
+    const { data: cat } = await supabase.from('categories').select('id').eq('owner_id',userId).eq('name',category).eq('transaction_type',type).maybeSingle()
+    let categoryId = cat?.id
+    if (!categoryId) { const created = await supabase.from('categories').insert({owner_id:userId,name:category,transaction_type:type,icon:'✨',color:'#927df5'}).select('id').single(); categoryId = created.data?.id }
+    const date = new Date().toISOString().slice(0,10)
+    const { data, error } = await supabase.from('transactions').insert({owner_id:userId,account_id:accountId,category_id:categoryId || null,title:title.trim(),amount:Number(amount),currency,transaction_type:type,occurred_at:date}).select('id').single()
+    if (error) { setDbError(error.message); return }
+    setTransactions([{ id:data.id, title, category, amount:Number(amount), type, date, account:'Основной счёт' }, ...transactions])
     setTitle(''); setAmount(''); setModal(false); setPage('transactions')
   }
 
@@ -63,13 +126,13 @@ export default function App() {
       <div className="sidebar-bottom">
         <div className="family-card"><div className="family-icon"><Users size={18}/></div><b>Семейный бюджет</b><p>Ведите финансы вместе с близкими</p><button onClick={() => setFamily(!family)}>{family ? 'Приглашение создано' : 'Подключить семью'} <ArrowUpRight size={14}/></button></div>
         <button className="nav-item"><Settings size={19}/><span>Настройки</span></button>
-        <div className="profile"><div className="avatar">А</div><div><b>Артём</b><small>Базовый план</small></div><button onClick={() => setDark(!dark)} aria-label="Тема">{dark ? <Sun size={18}/> : <Moon size={18}/>}</button></div>
+        <div className="profile"><div className="avatar">{email.slice(0,1).toUpperCase()}</div><div><b>{email.split('@')[0]}</b><small>Личный аккаунт</small></div><button onClick={() => supabase?.auth.signOut()} aria-label="Выйти">Выйти</button><button onClick={() => setDark(!dark)} aria-label="Тема">{dark ? <Sun size={18}/> : <Moon size={18}/>}</button></div>
       </div>
     </aside>
 
     <main className="main">
       <header className="topbar"><div className="mobile-brand"><div className="brand-mark"><Wallet size={18}/></div><b>Финансы</b></div><div className="breadcrumb">Мой бюджет <span>/</span> {nav.find(n => n.id === page)?.label}</div><div className="top-actions"><button className="icon-btn" onClick={() => setDark(!dark)}>{dark ? <Sun size={18}/> : <Moon size={18}/>}</button><button className="icon-btn"><Bell size={18}/></button><div className="avatar small">А</div></div></header>
-      <div className="content">
+      <div className="content">{dbError && <div className="panel" style={{marginBottom:16}}>Ошибка синхронизации: {dbError}</div>}{!dbReady && <div className="panel" style={{marginBottom:16}}>Подключаем твой финансовый аккаунт…</div>}
         {page === 'home' && <Home income={income} expense={expense} balance={balance} currency={currency} transactions={transactions} onAdd={() => setModal(true)} onPage={setPage}/>}
         {page === 'transactions' && <section><PageTitle title="Операции" sub="Все поступления и расходы в одном месте" action={<button className="primary" onClick={() => setModal(true)}><Plus size={17}/> Добавить операцию</button>}/><div className="panel"><div className="toolbar"><div className="search"><Search size={17}/><input placeholder="Поиск операций..." value={query} onChange={e => setQuery(e.target.value)}/></div><div className="segmented">{(['all','income','expense'] as const).map(f => <button className={filter === f ? 'selected' : ''} onClick={() => setFilter(f)}>{f === 'all' ? 'Все' : f === 'income' ? 'Доходы' : 'Расходы'}</button>)}</div></div><TransactionList items={filtered} currency={currency}/></div></section>}
         {page === 'analytics' && <section><PageTitle title="Аналитика" sub="Понимай, куда уходят деньги и как меняется бюджет"/><div className="stats-grid"><Stat label="Доходы" value={money(income, currency)} icon={<TrendingUp/>} tone="green"/><Stat label="Расходы" value={money(expense, currency)} icon={<TrendingDown/>} tone="red"/><Stat label="Сбережения" value={money(balance, currency)} icon={<PiggyBank/>} tone="purple"/></div><div className="panel chart-panel"><div className="panel-head"><div><h3>Движение средств</h3><p>Текущая неделя · демо-данные</p></div><span className="pill">7 дней</span></div><ChartBlock/></div><div className="panel"><h3>Расходы по категориям</h3><CategoryBreakdown transactions={transactions} currency={currency}/></div></section>}
