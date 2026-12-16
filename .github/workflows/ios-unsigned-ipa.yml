@@ -22,6 +22,8 @@ jobs:
           node-version: 22
       - name: Install JavaScript dependencies
         run: npm install
+      - name: Check native TypeScript
+        run: npm run typecheck
       - name: Generate native iOS project
         run: npx expo prebuild --platform ios --clean
       - name: Install CocoaPods
