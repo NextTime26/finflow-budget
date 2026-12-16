@@ -188,3 +188,17 @@ input:focus,select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #8d9cff
 .boot-screen{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--bg,#0b1018);color:var(--text,#edf4fb);font-size:13px;font-weight:750}
 .boot-screen .brand-mark{width:54px;height:54px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(145deg,#aab5ff,#6576df);color:#fff;font-size:25px;box-shadow:0 12px 30px #6879e344}
 .boot-screen span{font-size:11px;font-weight:500;color:var(--muted,#91a4b8)}
+
+
+/* Mobile settings entry and category customization */
+@media(max-width:760px){
+ .sidebar nav{display:flex;justify-content:space-between;gap:1px}
+ .sidebar nav .nav-item{flex:1 1 0;min-width:0;padding:6px 2px;font-size:8px}
+ .sidebar nav .nav-icon{font-size:17px}
+ .sidebar nav .nav-item span:last-child{white-space:nowrap}
+}
+.category-edit-btn{flex:0 0 27px;width:27px;height:27px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--purple);font-size:14px;display:grid;place-items:center}
+.category-edit-btn:active{transform:scale(.96)}
+.category-manage>div{min-width:0}
+.category-manage>div b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:380px){.sidebar nav .nav-item{font-size:7px;padding-inline:1px}.sidebar nav .nav-icon{font-size:16px}}
