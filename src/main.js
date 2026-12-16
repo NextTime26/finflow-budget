@@ -42,7 +42,7 @@ let authBusy = false;
 let toastTimer;
 let editingTx = null;
 let familyMembers = [];
-let familyPermissions = {view:true,add:true,edit:true,manage:true};
+let familyPermissions = {view:true,add:true,edit:true,manage:false};
 let familyTasks = [];
 let newTxType = 'expense';
 let transactionForMemberId = null;
