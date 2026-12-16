@@ -126,3 +126,19 @@ The income/expense tabs in the transaction form now use a dedicated capture-phas
 After the existing `003_family_links_permissions.sql` migration has been applied, run `supabase/migrations/004_family_permissions_integrity.sql` in the Supabase SQL Editor. This replaces the family-state save RPC with checks for separate add, edit, and delete permissions, prevents direct account balance edits, and merges only accounts assigned to the member.
 
 The JavaScript syntax was checked with `node --check`. A full Vite production build was not run in this environment because dependency installation did not complete.
+
+
+## FinFlow Family update (v7)
+
+This branch adds:
+- Detailed member profiles with monthly income/expense totals, category breakdowns, and recent transaction history, limited to the transactions visible to the signed-in member.
+- Family chores with assignees, descriptions, reward amounts, and an explicit review step.
+- Rewards are not counted as money when a task is merely created or marked complete. Only the family owner (or an authorized reviewer in a future extension) can approve a completed task. Approval creates one income transaction in the selected family account and updates that account balance in the same database transaction.
+- Members with the `manage_tasks` permission can create tasks.
+- A touch-first pointer handler and stronger hit-area styling for the income/expense tabs.
+
+### Required Supabase migration for v7
+
+Run `supabase/migrations/005_family_tasks_rewards.sql` in the Supabase SQL Editor **after** migrations 003 and 004. It creates the task table and secured RPC functions for listing, creating, completing, returning, and approving tasks. The approval RPC prevents duplicate reward credits and writes the reward transaction into the shared household vault.
+
+A GitHub Actions workflow now runs `node --check src/main.js` and `npm run build` for this branch and its pull request. Do not merge the branch until the workflow passes and the new Supabase migration has been applied.
