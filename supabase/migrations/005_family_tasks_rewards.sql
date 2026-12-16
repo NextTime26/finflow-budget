@@ -93,9 +93,11 @@ create or replace function public.complete_finflow_family_task(p_task_id uuid)
 returns void language plpgsql security definer set search_path=public as $$
 begin
   if auth.uid() is null then raise exception 'Требуется авторизация'; end if;
-  update public.finflow_family_tasks
+  update public.finflow_family_tasks t
     set status='completed',completed_at=now()
-    where id=p_task_id and assigned_to=auth.uid() and status='open';
+    where t.id=p_task_id and t.assigned_to=auth.uid() and t.status='open'
+      and exists(select 1 from public.finflow_household_members m
+        where m.household_id=t.household_id and m.user_id=auth.uid());
   if not found then raise exception 'Задание недоступно или уже отправлено на проверку'; end if;
 end; $$;
 
