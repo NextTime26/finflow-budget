@@ -330,7 +330,7 @@ document.addEventListener('pointerup',e=>{
  form.querySelectorAll('[data-txtype]').forEach(b=>{const active=b.dataset.txtype===type;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));});
  const categories=(state.categories||defaultCategories()).filter(c=>c.type===type);
  selectedCategory=categories.some(c=>c.name===selectedCategory)?selectedCategory:(categories[0]?.name||'Другое');
- const hidden=form.querySelector('[name="category"]');if(hidden)hidden.value=selectedCategory;
+ const categoryHidden=form.querySelector('[name="category"]');if(categoryHidden)categoryHidden.value=selectedCategory;
  const grid=form.querySelector('#transaction-category-grid');if(grid)grid.innerHTML=categoryGrid(type,selectedCategory);
  const label=form.querySelector('.category-picker-head span');if(label)label.textContent=categories.length+' '+tr('категорий','categories');
 },true);
