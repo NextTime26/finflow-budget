@@ -202,3 +202,38 @@ input:focus,select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #8d9cff
 .category-manage>div{min-width:0}
 .category-manage>div b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:380px){.sidebar nav .nav-item{font-size:7px;padding-inline:1px}.sidebar nav .nav-icon{font-size:16px}}
+
+
+/* FinFlow v10 — calendar filters and daily transaction timeline */
+.date-range-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:14px 0 18px;padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
+.date-range-controls label{display:grid;gap:6px;min-width:0;flex:1}
+.date-range-controls label span{font-size:10px;color:var(--muted);font-weight:750}
+.date-range-controls input{width:100%;min-height:42px;color:var(--text);background:var(--panel)}
+.date-range-dash{padding:0 0 13px;color:var(--muted);font-size:12px}
+.analytics-period{margin-bottom:16px}
+.day-groups{display:grid;gap:17px}
+.day-group{min-width:0}
+.day-group-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line)}
+.day-group-head>div:first-child{display:grid;gap:4px;min-width:0}
+.day-group-head b{font-size:12px;text-transform:capitalize}
+.day-group-head small{font-size:9px;color:var(--muted)}
+.day-totals{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;font-size:10px;font-weight:800;white-space:nowrap}
+.day-group .tx-list{padding-left:2px}
+.day-group .tx-row:last-child{border-bottom:0}
+.period-chart{overflow-x:auto;justify-content:flex-start;gap:12px;padding:10px 2px 5px}
+.period-chart .chart-col{min-width:42px;flex:1}
+.settings-gear{width:38px;height:38px;display:grid;place-items:center;font-size:19px}
+.profile-avatar{display:grid;place-items:center;pointer-events:none}
+.home-quick-actions{justify-content:flex-end;margin-right:0}
+@media(max-width:760px){
+ .date-range-controls{gap:8px;padding:11px;margin:12px 0 15px}
+ .date-range-controls label{flex-basis:calc(50% - 20px)}
+ .date-range-controls input{font-size:13px;padding:9px 7px}
+ .day-group-head{align-items:flex-start}
+ .day-totals{flex-direction:column;align-items:flex-end;gap:4px}
+ .period-chart .chart-col{min-width:38px}
+ .home-quick-actions{justify-content:flex-end;margin-left:22px}
+ .home-quick-actions .btn{white-space:nowrap}
+ .settings-gear{width:35px;height:35px}
+}
+@media(max-width:360px){.home-quick-actions{margin-left:0}.home-quick-actions .btn{font-size:8px;padding:8px}}
