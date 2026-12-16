@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "FinFlow",
+    "slug": "finflow",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "scheme": "finflow",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.finflow.budget"
+    },
+    "android": {
+      "package": "com.finflow.budget"
+    },
+    "extra": {
+      "eas": {
+        "projectId": ""
+      }
+    }
+  }
+}
