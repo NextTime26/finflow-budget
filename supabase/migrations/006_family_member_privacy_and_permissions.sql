@@ -169,6 +169,15 @@ begin
     where not (v_ids ? (t->>'accountId'))
   ) then raise exception 'Нет доступа к операциям этого счёта'; end if;
 
+  -- A private-view member cannot smuggle a hidden transaction into the write payload.
+  if not v_view_others and exists(
+    select 1
+    from jsonb_array_elements(v_transactions) incoming
+    join jsonb_array_elements(coalesce(v_old->'transactions','[]'::jsonb)) existing
+      on existing->>'id'=incoming->>'id'
+    where existing->>'createdBy' is distinct from auth.uid()::text
+  ) then raise exception 'Нельзя передавать операции другого участника'; end if;
+
   -- Members cannot create, remove, rename or otherwise reconfigure shared accounts.
   for v_old_account in
     select value from jsonb_array_elements(coalesce(v_old->'accounts','[]'::jsonb))
@@ -213,6 +222,11 @@ begin
           then coalesce((v_old_tx->>'amount')::numeric,0)
           else -coalesce((v_old_tx->>'amount')::numeric,0) end;
 
+        if v_new_tx is not null and (
+          v_new_tx->>'createdBy' is distinct from v_old_tx->>'createdBy'
+          or v_new_tx->>'accountId' is distinct from v_old_tx->>'accountId'
+        ) then raise exception 'Нельзя менять автора или счёт существующей операции'; end if;
+
         if v_new_tx is null then
           if v_creator=auth.uid()::text and v_delete then
             v_delta:=v_delta-v_net_old;
@@ -247,6 +261,11 @@ begin
         v_net_old:=case when v_old_tx->>'type'='income'
           then coalesce((v_old_tx->>'amount')::numeric,0)
           else -coalesce((v_old_tx->>'amount')::numeric,0) end;
+
+        if v_new_tx is not null and (
+          v_new_tx->>'createdBy' is distinct from v_old_tx->>'createdBy'
+          or v_new_tx->>'accountId' is distinct from v_old_tx->>'accountId'
+        ) then raise exception 'Нельзя менять автора или счёт существующей операции'; end if;
 
         if v_new_tx is null then
           if not v_delete then raise exception 'Нет права удалять операции'; end if;
