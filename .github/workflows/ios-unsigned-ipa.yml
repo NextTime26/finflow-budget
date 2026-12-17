@@ -31,14 +31,7 @@ jobs:
           cd ios
           pod install
       - name: Build unsigned iOS app
-        run: |
-          xcodebuild \\
-            -workspace ios/FinFlow.xcworkspace \\
-            -scheme FinFlow \\
-            -configuration Release \\
-            -sdk iphoneos \\
-            -derivedDataPath ios/build \\
-            CODE_SIGNING_ALLOWED=NO
+        run: xcodebuild -workspace ios/FinFlow.xcworkspace -scheme FinFlow -configuration Release -sdk iphoneos -derivedDataPath ios/build CODE_SIGNING_ALLOWED=NO
       - name: Package unsigned IPA
         run: |
           mkdir -p dist/Payload
