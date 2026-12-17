@@ -11,7 +11,7 @@ on:
 
 jobs:
   build-ios:
-    runs-on: macos-26
+    runs-on: xcode-27
     defaults:
       run:
         working-directory: mobile
@@ -32,12 +32,12 @@ jobs:
           pod install
       - name: Build unsigned iOS app
         run: |
-          xcodebuild \
-            -workspace ios/FinFlow.xcworkspace \
-            -scheme FinFlow \
-            -configuration Release \
-            -sdk iphoneos \
-            -derivedDataPath ios/build \
+          xcodebuild \\
+            -workspace ios/FinFlow.xcworkspace \\
+            -scheme FinFlow \\
+            -configuration Release \\
+            -sdk iphoneos \\
+            -derivedDataPath ios/build \\
             CODE_SIGNING_ALLOWED=NO
       - name: Package unsigned IPA
         run: |
