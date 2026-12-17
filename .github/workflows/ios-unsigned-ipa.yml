@@ -22,10 +22,16 @@ jobs:
           node-version: 22
       - name: Install JavaScript dependencies
         run: npm install
+      - name: Align Expo native dependencies
+        run: npx expo install --fix
+      - name: Verify Expo dependency compatibility
+        run: npx expo install --check
       - name: Check native TypeScript
         run: npm run typecheck
-      - name: Generate native iOS project
-        run: npx expo prebuild --platform ios --clean
+      - name: Generate clean native iOS project
+        run: |
+          rm -rf ios
+          npx expo prebuild --platform ios --clean
       - name: Install CocoaPods
         run: |
           cd ios
