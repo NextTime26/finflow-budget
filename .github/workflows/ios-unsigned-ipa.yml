@@ -1,4 +1,5 @@
 name: Build unsigned FinFlow iOS IPA
+# Rebuild after aligning Expo native modules
 
 on:
   workflow_dispatch:
