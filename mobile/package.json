@@ -8,7 +8,8 @@
     "ios": "expo start --ios",
     "android": "expo start --android",
     "typecheck": "tsc --noEmit",
-    "ios:prebuild": "expo prebuild --platform ios --clean"
+    "ios:prebuild": "expo prebuild --platform ios --clean",
+    "ios:build-note": "native rebuild"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "^2.2.0",
