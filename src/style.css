@@ -354,3 +354,29 @@ input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px #20dfbd2
  .stat-card strong{font-size:15px}
  .sidebar nav .nav-item{font-size:7px}
 }
+
+
+/* MyBudget visual polish: teal glass, dimensional controls and category icon library */
+:root{--purple:#36d9c0;--purple2:#12a994;--green:#42dfad;--gold:#f4c77d;--shadow:0 22px 64px #03091070}
+:root[data-theme="light"]{--purple:#0da995;--purple2:#087f74;--green:#159b78;--shadow:0 18px 55px #27334a16}
+.hero-balance{background:radial-gradient(circle at 78% 27%,#40e6d355,transparent 32%),radial-gradient(circle at 98% 100%,#148caa55,transparent 40%),linear-gradient(118deg,#102d35,#173b4a 54%,#1e5260);border:1px solid #55e4d22b;box-shadow:0 24px 70px #071b2877,inset 0 1px #ffffff18}
+.hero-coin{background:linear-gradient(145deg,#9cfff0 0%,#43ddc7 35%,#138c91 100%);color:#083a40;text-shadow:0 1px #ffffff99;box-shadow:0 25px 55px #03191eaa,inset 0 3px 4px #ffffffb0,inset 0 -7px 12px #07565c88;transform:rotate(-9deg) perspective(500px) rotateY(-13deg)}
+.orbit{border-color:#8ff8e84a}
+.btn.primary{background:linear-gradient(135deg,#57ead2,#12a994 72%,#087c83);color:#062f35;box-shadow:0 9px 25px #11bba54a,inset 0 1px 1px #ffffffaa,inset 0 -2px 4px #056c6b55}
+.nav-item.active{background:linear-gradient(100deg,#31d7c022,#31d7c008);color:var(--purple);box-shadow:inset 2px 0 var(--purple),0 5px 18px #10bba510}
+.stat-symbol.green{background:linear-gradient(145deg,#55f0c733,#0b927a22);box-shadow:inset 0 1px #ffffff20,0 5px 13px #0a8b6c22}
+.stat-symbol.red{box-shadow:inset 0 1px #ffffff20,0 5px 13px #a73d5122}
+.settings-gear{width:40px;height:40px;border:1px solid #5de9d34d;border-radius:14px;background:radial-gradient(circle at 30% 20%,#ffffff2c,transparent 38%),linear-gradient(145deg,#25515b,#142a38);color:#9efff0;font-size:19px;box-shadow:0 8px 20px #03141e88,inset 0 1px 1px #ffffff38,inset 0 -3px 6px #061c2588;transition:transform .25s,box-shadow .25s}
+.settings-gear:hover{transform:translateY(-2px) rotate(22deg);box-shadow:0 12px 26px #0ebba544,inset 0 1px 1px #ffffff55}
+.category-choice-icon{width:43px;height:43px;border-radius:14px;background:radial-gradient(circle at 28% 18%,#ffffff66,transparent 38%),linear-gradient(145deg,color-mix(in srgb,var(--category-color) 58%,#ffffff),var(--category-color) 48%,color-mix(in srgb,var(--category-color) 52%,#101722));display:grid;place-items:center;color:white;font-size:22px;text-shadow:0 2px 3px #0005;box-shadow:0 7px 14px color-mix(in srgb,var(--category-color) 28%,transparent),inset 0 1px 1px #ffffffa0,inset 0 -3px 5px #0003}
+.icon-library{max-height: min(48vh,430px);overflow:auto;padding:2px 3px 8px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.icon-group{padding:9px 0 13px;border-bottom:1px solid var(--line)}
+.icon-group:last-child{border-bottom:0}
+.icon-group-title{margin:0 0 10px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.icon-picker{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.icon-pick{aspect-ratio:1;border:1px solid var(--line);border-radius:13px;background:radial-gradient(circle at 28% 18%,#ffffff18,transparent 42%),linear-gradient(145deg,var(--panel2),var(--panel));font-size:22px;display:grid;place-items:center;box-shadow:0 4px 9px #0002,inset 0 1px #ffffff12;transition:transform .16s,border-color .16s,box-shadow .16s}
+.icon-pick:hover{transform:translateY(-3px) scale(1.04);border-color:var(--purple);box-shadow:0 8px 16px #0004,0 0 0 2px #36d9c022}
+.icon-pick.selected{border-color:var(--purple);background:linear-gradient(145deg,#36d9c033,#12a9941b);box-shadow:0 0 0 2px #36d9c033,0 7px 16px #12a99420}
+.category-choice{border-radius:15px;background:linear-gradient(145deg,var(--panel),var(--panel2));box-shadow:0 5px 14px #0002,inset 0 1px #ffffff0c}
+.home-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:650px){.icon-picker{grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.icon-pick{font-size:20px;border-radius:12px}.settings-gear{width:37px;height:37px}.hero-coin{transform:scale(.88) rotate(-9deg)}}
