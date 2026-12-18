@@ -16,7 +16,7 @@ export default function App() {
    <Text style={styles.note}>Проверь интернет и попробуй ещё раз.</Text>
    <Pressable style={styles.button} onPress={()=>{setFailed(false);setLoading(true);web.current?.reload()}}><Text style={styles.buttonText}>Повторить</Text></Pressable>
   </View>:<View style={styles.webWrap}>
-   <NativeWebView ref={web} source={{uri:APP_URL}} style={styles.web} originWhitelist={['https://*']} javaScriptEnabled domStorageEnabled sharedCookiesEnabled thirdPartyCookiesEnabled allowsBackForwardNavigationGestures setSupportMultipleWindows={false} pullToRefreshEnabled injectedJavaScript={injected} onLoadStart={()=>setLoading(true)} onLoadEnd={()=>setLoading(false)} onError={()=>{setLoading(false);setFailed(true)}} onHttpError={e=>{if(e.nativeEvent.statusCode>=500){setLoading(false);setFailed(true)}}}/>
+   <NativeWebView ref={web} source={{uri:APP_URL}} style={styles.web} originWhitelist={['https://*']} javaScriptEnabled domStorageEnabled sharedCookiesEnabled thirdPartyCookiesEnabled allowsBackForwardNavigationGestures setSupportMultipleWindows={false} pullToRefreshEnabled injectedJavaScript={injected} onLoadStart={()=>setLoading(true)} onLoadEnd={()=>setLoading(false)} onError={()=>{setLoading(false);setFailed(true)}} onHttpError={(e: any)=>{if(e.nativeEvent.statusCode>=500){setLoading(false);setFailed(true)}}}/>
    {loading&&<View pointerEvents="none" style={styles.loading}><View style={styles.mark}><Text style={styles.markText}>М</Text></View><Text style={styles.title}>МойБюджет</Text><ActivityIndicator color="#62E5B8"/></View>}
   </View>}
  </SafeAreaView>
