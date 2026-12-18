@@ -32,13 +32,13 @@ const BRANDING = `
     var old = document.getElementById(styleId);
     if (!old) { old = document.createElement('style'); old.id = styleId; document.head.appendChild(old); }
     old.textContent = css;
-    document.querySelectorAll('h1,h2,.brand,.brand-name,.sidebar-brand,.eyebrow').forEach(function (el) {
-      if (/FinFlow|Финансы/i.test(el.textContent.trim()) && !el.dataset.myBudgetBrand) {
+    document.querySelectorAll('h1,h2,.brand b,.mobile-brand b,.boot-screen b,.brand-name,.sidebar-brand,.eyebrow').forEach(function (el) {
+      if (/FinFlow|Финансы|Бюджет/i.test(el.textContent.trim()) && !el.dataset.myBudgetBrand) {
         el.textContent = 'МойБюджет';
         el.dataset.myBudgetBrand = '1';
       }
     });
-    document.querySelectorAll('.brand-mark').forEach(function(el){el.textContent='М';});
+    document.querySelectorAll('.brand-mark').forEach(function(el){el.textContent='М';});\n    document.querySelectorAll('.brand small').forEach(function(el){el.textContent='Деньги под контролем';});
   }
   apply();
   new MutationObserver(apply).observe(document.documentElement,{childList:true,subtree:true});
