@@ -1,5 +1,5 @@
 name: Build unsigned FinFlow iOS IPA
-# Use the macOS 26 hosted pool while xcode-27 capacity is unstable.
+# Keep the requested xcode-27 runner.
 
 on:
   workflow_dispatch:
@@ -12,7 +12,7 @@ on:
 
 jobs:
   build-ios:
-    runs-on: macos-26
+    runs-on: xcode-27
     defaults:
       run:
         working-directory: mobile
