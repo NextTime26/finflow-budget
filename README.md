@@ -142,3 +142,36 @@ This branch adds:
 Run `supabase/migrations/005_family_tasks_rewards.sql` in the Supabase SQL Editor **after** migrations 003 and 004. It creates the task table and secured RPC functions for listing, creating, completing, returning, and approving tasks. The approval RPC prevents duplicate reward credits and writes the reward transaction into the shared household vault.
 
 A GitHub Actions workflow now runs `node --check src/main.js` and `npm run build` for this branch and its pull request. Do not merge the branch until the workflow passes and the new Supabase migration has been applied.
+
+## FinFlow v9 — transaction composer and family privacy
+
+- Transaction categories are presented as icon tiles instead of a dropdown.
+- Members can create a category from the transaction form with a custom label, one of 40 icons, and a colour.
+- Family members have separate category libraries; one member's category edits do not overwrite another member's choices.
+- The transaction composer uses a fixed, safe-area-aware mobile layout and a refreshed floating add button.
+- Modal click delegation is fixed so actions inside overlays (including recording a transaction for a selected family member) are handled.
+- Transaction writes wait for the household RPC and restore the previous local state if the financial save fails.
+- The PWA service-worker cache is versioned as finflow-shell-v9 so deployed clients do not keep serving the previous app shell.
+
+### Database migrations
+
+For a fresh deployment, apply migrations in order after the base FinFlow schema:
+1. 003_family_links_permissions.sql
+2. 004_family_permissions_integrity.sql
+3. 005_family_tasks_rewards.sql
+4. 006_family_member_privacy_and_permissions.sql
+5. 007_member_category_libraries.sql
+
+Migrations 005–007 are applied to the connected FinFlow Supabase project. Migration 007 creates finflow_member_categories with RLS and per-user row ownership.
+
+### Release status and external dependencies
+
+The v9 preview build and GitHub build workflow pass. The core family privacy smoke tests (owner delegated entry, private member read/write, and cross-member category isolation) were run inside rollback-only database transactions.
+
+This repository is not yet a fully monetized launch:
+- The payment provider and payment webhook are not connected. The displayed tariff buttons do not charge or activate subscriptions.
+- The AI assistant is currently absent from the app.
+- Advertising is not connected.
+- Replace the support Telegram/VK placeholders with the real FinFlow support destinations before public launch.
+- Currency selection changes formatting only; it does not convert balances or transactions at live FX rates.
+- Enable Supabase leaked-password protection before accepting public registrations.

@@ -2,18 +2,68 @@ name: FinFlow build check
 
 on:
   push:
-    branches: [feature/family-space-v7]
+    branches:
+      - main
+      - "feature/**"
   pull_request:
-    branches: [main]
+    branches:
+      - main
+      - "feature/**"
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 20
       - run: npm install
       - run: node --check src/main.js
       - run: npm run build
+
+  build-ios:
+    runs-on: xcode-27
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install JavaScript dependencies
+        run: npm install
+      - name: Align Expo native dependencies
+        run: npx expo install --fix
+      - name: Verify Expo dependency compatibility
+        run: npx expo install --check
+      - name: Check native TypeScript
+        run: npm run typecheck
+      - name: Generate clean native iOS project
+        run: |
+          rm -rf ios
+          npx expo prebuild --platform ios --clean
+      - name: Install CocoaPods
+        run: |
+          cd ios
+          pod install
+      - name: Build unsigned iOS app
+        run: xcodebuild -workspace ios/FinFlow.xcworkspace -scheme FinFlow -configuration Release -sdk iphoneos -derivedDataPath ios/build CODE_SIGNING_ALLOWED=NO
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p dist/Payload
+          cp -R ios/build/Build/Products/Release-iphoneos/FinFlow.app dist/Payload/FinFlow.app
+          cd dist
+          zip -r FinFlow-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FinFlow-fixed-unsigned-IPA
+          path: mobile/dist/FinFlow-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 7
