@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "FinFlow",
-    "slug": "finflow",
+    "name": "МойБюджет",
+    "slug": "my-budget",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
-    "scheme": "finflow",
+    "scheme": "mybudget",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.finflow.budget"
