@@ -1,7 +1,8 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, SafeAreaView, StatusBar, StyleSheet, Text, Pressable, View } from 'react-native';
 import { WebView } from 'react-native-webview';
-const NativeWebView: any = WebView;\nconst APP_URL = 'https://finflow-budget-tau.vercel.app/';
+const NativeWebView: any = WebView;
+const APP_URL = 'https://finflow-budget-tau.vercel.app/';
 const BRANDING = "(function(){var css=\"\\n:root{--purple:#55D9AE!important;--green:#55D9AE!important;--bg:#0B151B!important;--panel:#17272E!important;--panel2:#20343B!important;--line:#2C454B!important;--text:#F4F8F7!important;--muted:#A2B8B8!important}\\n.hero-balance,.family-hero,.panel,.stat-card,.modal,.nav-item,.account-card,.tx-row,.goal-card,.debt-card,.family-member,.settings-card,.category-card{border-radius:20px!important}\\n.hero-balance{background:linear-gradient(145deg,#19343B,#203C43)!important}\\n.btn.primary,.mobile-add,.transaction-save{background:linear-gradient(135deg,#62E5B8,#36C99B)!important;color:#06251D!important}\\n.nav-item.active{color:#62E5B8!important}\\n\";function apply(){document.title='МойБюджет';var s=document.getElementById('mybudget-native-brand');if(!s){s=document.createElement('style');s.id='mybudget-native-brand';document.head.appendChild(s)}s.textContent=css;document.querySelectorAll('.brand b,.mobile-brand b,.boot-screen b,.brand-name,.sidebar-brand').forEach(function(e){if(/FinFlow|Финансы|Бюджет/i.test(e.textContent.trim()))e.textContent='МойБюджет'});document.querySelectorAll('.brand-mark').forEach(function(e){e.textContent='М'})}apply();new MutationObserver(apply).observe(document.documentElement,{childList:true,subtree:true});true})();";
 export default function App() {
  const web=useRef<any>(null);
