@@ -1,5 +1,5 @@
 name: Build unsigned FinFlow iOS IPA
-# Rebuild after aligning Expo native modules
+# Use the macOS 26 hosted pool while xcode-27 capacity is unstable.
 
 on:
   workflow_dispatch:
@@ -12,7 +12,7 @@ on:
 
 jobs:
   build-ios:
-    runs-on: xcode-27
+    runs-on: macos-26
     defaults:
       run:
         working-directory: mobile
