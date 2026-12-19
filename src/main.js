@@ -444,6 +444,18 @@ async function createFamily(){if(!session){openModal('auth');showToast(tr('Дл�
 async function saveInvite(form){const fd=new FormData(form);const perms={view:true,add:true,edit:true,delete:false,manage:false,view_member_budgets:fd.has('view_member_budgets')||fd.has('manage_member_transactions'),manage_member_transactions:fd.has('manage_member_transactions'),manage_tasks:fd.has('manage_tasks'),view_analytics:true,account_ids:state.accounts.map(a=>a.id)};if(!supabase||!session||!state.family?.id){showToast(tr('Семейный доступ не подключён.','Family access is not connected.'));return;}const {data,error}=await supabase.rpc('create_finflow_invitation',{p_household_id:state.family.id,p_email:null,p_role:'member',p_permissions:perms,p_display_name:String(fd.get('display_name')||'').trim()});if(error){showToast(error.message);return;}const token=data?.[0]?.invite_token;if(!token){showToast(tr('Не удалось создать ссылку.','Could not create invite link.'));return;}const link=APP_URL+'/?invite='+encodeURIComponent(token)+'&label='+encodeURIComponent(String(fd.get('display_name')||'Участник').trim());modal={name:'invite-created',link};render();try{await navigator.clipboard.writeText(link);showToast(tr('Ссылка скопирована. Покажи QR-код или отправь ссылку.','Link copied. Share it with the member.'));}catch{showToast(link);}}
 async function saveMemberPermissions(form){const fd=new FormData(form);const member=familyMembers.find(m=>m.id===fd.get('memberId'));if(!member||!supabase||!state.family?.id)return;const viewTransactions=fd.has('view_member_budgets');const viewAccounts=fd.has('view_accounts');const permissions={...(member.permissions||{}),view:true,add:true,edit:true,delete:false,manage:false,view_member_budgets:viewTransactions,manage_member_transactions:false,manage_tasks:member.permissions?.manage_tasks===true,view_analytics:viewTransactions,account_ids:viewAccounts?state.accounts.map(a=>a.id):[]};const {error}=await supabase.rpc('update_finflow_member',{p_household_id:state.family.id,p_member_id:member.id,p_role:member.role,p_permissions:permissions});if(error){showToast(error.message);return;}member.permissions=permissions;if(member.id===session?.user?.id)familyPermissions=permissions;modal=null;render();showToast(tr('Права участника обновлены.','Member access updated.'));}function exportData(){const blob=new Blob([JSON.stringify({format:'finflow-backup-v2',exportedAt:new Date().toISOString(),state},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`finflow-backup-${today()}.json`;a.click();URL.revokeObjectURL(a.href);}
 
+// iOS Safari can occasionally omit the compatibility click after a touch on
+// dynamically-rendered controls. Forward touch pointer-up to the existing delegated
+// click handler for family dashboard buttons, while suppressing the duplicate native click.
+document.addEventListener('pointerup',e=>{
+ if(e.pointerType!=='touch')return;
+ const button=e.target instanceof Element?e.target.closest('.family-dashboard-hero button,.family-tabs button,.family-tab-content button'):null;
+ if(!button||button.disabled||button.matches('[data-txtype]'))return;
+ e.preventDefault();
+ e.stopPropagation();
+ button.click();
+},true);
+
 // Transaction type tabs use a capture-phase handler so the switch works consistently on touch and desktop.
 document.addEventListener('pointerup',e=>{
  const button=e.target.closest('[data-txtype]');
