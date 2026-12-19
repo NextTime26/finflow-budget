@@ -323,7 +323,7 @@ else if(modal==='auth')body=`<div class="modal-head"><div><h2>${tr('Твой Cas
 else if(modal==='reset')body=`<div class="modal-head"><div><h2>${tr('Новый пароль','New password')}</h2><p>${tr('Придумай новый пароль для аккаунта','Choose a new password for your account')}</p></div><button class="icon-btn" data-action="close">×</button></div><form id="reset-form"><label>${tr('Новый пароль','New password')}<input name="password" type="password" minlength="8" required></label><button class="btn primary full">${tr('Сохранить пароль','Save password')}</button></form>`;
 else if(modal?.name==='member-permissions'){
  const m=familyMembers.find(x=>x.id===modal.id);const p=m?.permissions||{};
- const check=(key,label,help)=>'<label class="family-permission"><input type="checkbox" name="'+key+'" '+(p[key]?'checked':'')+'><span><b>'+tr(label,label)+'</b><small>'+tr(help,help)+'</small></span></label>';
+ const check=(key,label,help)=>'<label class="family-permission"><input type="checkbox" name="'+key+'" '+((key==='view_accounts'?(p.account_ids||[]).length>0:p[key])?'checked':'')+'><span><b>'+tr(label,label)+'</b><small>'+tr(help,help)+'</small></span></label>';
  body='<div class="modal-head"><div><h2>'+tr('Приватность участника','Member privacy')+'</h2><p>'+esc(m?.name||'')+'</p></div><button class="icon-btn" data-action="close">×</button></div>'+
  '<p class="tiny muted">'+tr('Задания, цели и желания остаются общими. Настройки ниже управляют только финансовой информацией.','Tasks, goals and wishes remain shared. These settings control financial information only.')+'</p>'+
  '<form id="member-permissions-form"><input type="hidden" name="memberId" value="'+esc(m?.id||'')+'"><div class="permission-checks">'+
