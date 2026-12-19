@@ -1,7 +1,6 @@
--- Avoid counting a same-account movement as a real savings contribution.
--- The full confirm_finflow_goal_contribution implementation is maintained in
--- 20261219121600_family_goal_confirmation_functions.sql.
--- Add this guard to that function before account balance updates:
--- if v_c.from_account_id=p_to_account_id then
---   raise exception 'Для перевода на цель выбери другой счёт';
--- end if;
+-- A confirmed goal contribution must move funds between two distinct accounts.
+alter table public.finflow_goal_contributions
+  drop constraint if exists finflow_goal_contributions_distinct_accounts;
+alter table public.finflow_goal_contributions
+  add constraint finflow_goal_contributions_distinct_accounts
+  check (to_account_id is null or to_account_id <> from_account_id);
