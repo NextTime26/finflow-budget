@@ -132,7 +132,7 @@ function render(){
   <div id="toast" class="toast"></div>
   <button class="mobile-add" data-action="add-tx">＋</button>`;
   if(modal?.name==='invite-created'&&window.QRCode){const target=document.getElementById('invite-qr');if(target){target.innerHTML='';new window.QRCode(target,{text:modal.link,width:220,height:220,correctLevel:window.QRCode.CorrectLevel.M});}}
-  if(state.family){if(!familyPermissions.add&&!familyPermissions.manage)document.querySelectorAll('[data-action="add-tx"]').forEach(b=>b.disabled=true);if(!familyPermissions.edit&&!familyPermissions.delete&&!familyPermissions.manage)document.querySelectorAll('[data-edit-tx]').forEach(b=>b.remove());if(!familyPermissions.manage_goals&&!familyPermissions.manage)document.querySelectorAll('[data-action="goal"],[data-add-goal]').forEach(b=>b.disabled=true);if(!familyPermissions.manage_debts&&!familyPermissions.manage)document.querySelectorAll('[data-action="debt"],[data-action="optimize-debts"]').forEach(b=>b.disabled=true);if(!familyPermissions.manage_categories&&!familyPermissions.manage)document.querySelectorAll('[data-action="category"]').forEach(b=>b.disabled=true);}
+  if(state.family){if(!familyPermissions.add&&!familyPermissions.manage)document.querySelectorAll('[data-action="add-tx"]').forEach(b=>b.disabled=true);if(!familyPermissions.edit&&!familyPermissions.delete&&!familyPermissions.manage)document.querySelectorAll('[data-edit-tx]').forEach(b=>b.remove());/* Every family member can create and manage their own goals; row ownership is enforced by RLS. */if(!familyPermissions.manage_debts&&!familyPermissions.manage)document.querySelectorAll('[data-action="debt"],[data-action="optimize-debts"]').forEach(b=>b.disabled=true);if(!familyPermissions.manage_categories&&!familyPermissions.manage)document.querySelectorAll('[data-action="category"]').forEach(b=>b.disabled=true);}
 }
 
 function pageView(){switch(page){case'home':return homePage();case'transactions':return transactionsPage();case'analytics':return analyticsPage();case'goals':return goalsPage();case'debts':return debtsPage();case'family':return familyPage();case'settings':return settingsPage();case'plans':return plansPage();default:return homePage();}}
@@ -500,7 +500,7 @@ async function saveFamilyWish(form){
  if(file&&file.size){
   const prepared=await compressFamilyWishPhoto(file);
   if(prepared.size>5*1024*1024){showToast(tr('После обработки фото всё ещё больше 5 МБ. Выбери другое.','The processed image is still larger than 5 MB. Choose another.'));return;}
-  photo_path=state.family.id+'/'+session.user.id+'/'+uid()+'.jpg';
+  const photoExt=prepared.type==='image/png'?'png':prepared.type==='image/webp'?'webp':'jpg';photo_path=state.family.id+'/'+session.user.id+'/'+uid()+'.'+photoExt;
   const up=await supabase.storage.from('family-wishes').upload(photo_path,prepared,{contentType:prepared.type||'image/jpeg',upsert:false});
   if(up.error){showToast(up.error.message);return;}
  }
