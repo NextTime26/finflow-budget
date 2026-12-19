@@ -20,7 +20,7 @@ self.addEventListener('fetch',event=>{
 
   const url=new URL(request.url);
   const isNavigation=request.mode==='navigate';
-  const isAppCode=/\\.(?:js|css)$/.test(url.pathname);
+  const isAppCode=/\.(?:js|css)$/.test(url.pathname);
 
   if(isNavigation||isAppCode){
     event.respondWith(
