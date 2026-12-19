@@ -1,0 +1,19 @@
+{
+  "groups": [
+    "sport",
+    "health",
+    "food",
+    "groceries",
+    "entertainment",
+    "hobbies",
+    "education",
+    "farm",
+    "transport",
+    "home-family",
+    "finance",
+    "other"
+  ],
+  "icons_per_group": 12,
+  "total_icons": 144,
+  "source_image": "user-provided 12x12 sprite sheet"
+}
