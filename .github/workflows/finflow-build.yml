@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - "feature/**"
+      - "family-*"
   pull_request:
     branches:
       - main
