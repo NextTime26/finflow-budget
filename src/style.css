@@ -450,3 +450,37 @@ input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px #20dfbd2
 .brand-mark{overflow:hidden;background:transparent!important;box-shadow:none!important}
 .brand-mark img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
 @media(max-width:600px){.date-range-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important;padding:10px}.date-range-controls input{font-size:11px;padding:9px 5px}.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.category-manage-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.category-manage-card{min-height:105px}.category-manage-art{width:50px;height:50px}.hero-art{right:-55px;top:-35px;opacity:.72}.hero-coin{width:92px;height:92px}}
+
+
+/* Cashew category artwork: textured teal backing, no image blending */
+.category-choice-icon:has(.category-illustration),
+.icon-pick:has(.category-illustration),
+.category-manage-art:has(.category-illustration){
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border:1px solid #63e5d329!important;
+  border-radius:15px!important;
+  padding:4px!important;
+  background:
+    radial-gradient(circle at 24% 18%,#8af3df26 0,transparent 48%),
+    radial-gradient(circle at 82% 88%,#1cc7ae20 0,transparent 52%),
+    repeating-linear-gradient(135deg,#ffffff05 0 1px,transparent 1px 6px),
+    linear-gradient(145deg,#203a43,#142b35 58%,#10242e)!important;
+  box-shadow:0 5px 13px #06151c55,inset 0 1px 0 #ffffff12!important;
+}
+.category-choice-icon:has(.category-illustration){width:56px;height:56px;min-width:56px}
+.icon-pick:has(.category-illustration){aspect-ratio:1}
+.category-manage-art:has(.category-illustration){width:58px;height:58px}
+.category-choice-icon .category-illustration,
+.icon-pick .category-illustration,
+.category-manage-art .category-illustration{
+  position:relative;
+  z-index:1;
+  object-fit:contain;
+  filter:contrast(1.035) saturate(1.025) drop-shadow(0 2px 3px #02090c55);
+}
+.category-choice-icon:has(.category-illustration){background-clip:padding-box}
+@media(max-width:600px){
+  .category-manage-art:has(.category-illustration){width:50px;height:50px}
+}
