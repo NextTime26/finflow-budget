@@ -110,6 +110,7 @@ function render(){
   const categorySeen=new Set();state.categories=(state.categories||defaultCategories()).filter(c=>{const k=`${c.type}:${String(c.name||'').trim().toLowerCase()}`;if(categorySeen.has(k))return false;categorySeen.add(k);return true;});
   document.documentElement.dataset.theme=state.settings.theme==='system'?(window.matchMedia?.('(prefers-color-scheme: light)').matches?'light':'dark'):state.settings.theme;
   document.documentElement.lang=state.settings.language;
+  if(page!=='family')delete document.body.dataset.familyTab;
   document.getElementById('app').innerHTML=`
   <div class="shell">
     <aside class="sidebar">
