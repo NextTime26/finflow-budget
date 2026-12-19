@@ -447,7 +447,7 @@ async function loadFamilySpaceData(){
  const paths=wishes.map(x=>x.photo_path).filter(Boolean);
  let signedByPath={};
  if(paths.length){
-  const signed=await supabase.storage.from('family-wishes').createSignedUrls(paths,3600);
+  const signed=await supabase.storage.from('family-wishes').createSignedUrls(paths,600);
   (signed.data||[]).forEach(x=>{if(x.path&&x.signedUrl)signedByPath[x.path]=x.signedUrl;});
  }
  familyWishes=wishes.map(item=>({...item,photoUrl:signedByPath[item.photo_path]||''}));
