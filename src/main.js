@@ -95,6 +95,7 @@ function totalBalance(){return sum(visibleAccounts(),a=>+a.balance||0)}
 function recent(){return [...personalTransactions()].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,7)}
 function fmtDate(d){return new Date(`${d}T12:00:00`).toLocaleDateString(state.settings.language==='ru'?'ru-RU':'en-US',{day:'numeric',month:'short'});}
 function icon(name){const icons={home:'⌂',transactions:'⇄',analytics:'▥',advice:'✦',goals:'◎',debts:'▤',family:'♡',settings:'⚙',wallet:'◈',plus:'＋',support:'↗'};return icons[name]||'•';}
+function familyPendingCount(){if(!session?.user?.id)return 0;const id=session.user.id;const taskCount=familyTasks.filter(t=>(t.status==='completed'&&t.created_by===id)||(t.status==='approved'&&t.assigned_to===id)).length;const contributionCount=familyContributions.filter(c=>c.status==='pending'&&familyGoals.some(g=>g.id===c.goal_id&&g.owner_id===id)).length;return taskCount+contributionCount;}
 function navIcon(name){
  const paths={home:'<path d="m3.5 10 8.5-7 8.5 7v9a2 2 0 0 1-2 2h-4.8v-6.2h-3.4V21H5.5a2 2 0 0 1-2-2z"/>',transactions:'<path d="M4 7h15m0 0-4-4m4 4-4 4M20 17H5m0 0 4 4m-4-4 4-4"/>',analytics:'<path d="M4 19V9m5 10V4m5 15v-7m5 7V7"/>',goals:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="m12 12 5-5"/>',debts:'<rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M3.5 9h17m-12 5h4"/>',family:'<path d="M12 20s-8.5-4.8-8.5-11a4.7 4.7 0 0 1 8.5-2.7A4.7 4.7 0 0 1 20.5 9C20.5 15.2 12 20 12 20Z"/>'};
  return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+(paths[name]||paths.home)+'</g></svg>';
@@ -114,7 +115,7 @@ function render(){
       <div class="brand"><div class="brand-mark"><img src="/branding/logozastavka1.jpg" alt="Cashew"></div><div><b>Cashew</b><small>${tr('Деньги под контролем','Money in control')}</small></div></div>
       <div class="workspace"><div class="workspace-icon">${icon('wallet')}</div><div><b>${esc(state.profile.name||'Cashew')}</b><small>${session?esc(session.user.email||'Аккаунт'):tr('Локальный режим','Guest mode')}</small></div><span class="tiny-dot"></span></div>
       <div class="nav-label">${tr('РАБОЧЕЕ ПРОСТРАНСТВО','WORKSPACE')}</div>
-      <nav>${nav.map(([id,ru,en])=>`<button class="nav-item ${page===id?'active':''}" data-page="${id}"><span class="nav-icon">${navIcon(id)}</span><span>${tr(ru,en)}</span></button>`).join('')}</nav>
+      <nav>${nav.map(([id,ru,en])=>`<button class="nav-item ${page===id?'active':''}" data-page="${id}"><span class="nav-icon">${navIcon(id)}</span><span class="nav-text">${tr(ru,en)}</span>${id==='family'&&familyPendingCount()?`<span class="nav-badge">${familyPendingCount()}</span>`:''}</button>`).join('')}</nav>
       <div class="sidebar-bottom">
         <div class="upgrade-mini"><span class="spark">✦</span><b>${tr('Больше возможностей','More possibilities')}</b><p>${tr('Семейный доступ и операции без ограничений','Family access and unlimited transactions')}</p><button data-page="plans">${tr('Посмотреть тарифы','View plans')} <span>→</span></button></div>
         
