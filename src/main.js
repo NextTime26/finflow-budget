@@ -282,6 +282,7 @@ function familyPage(){
  html=markFamilySection(html,'class="panel family-goals-panel"','goals');
  html=markFamilySection(html,'class="panel family-wishes-panel"','wishes');
  html=markFamilySection(html,'class="panel family-confirmations-panel"','confirmations');
+ html=markFamilySection(html,'class="panel plans-callout"','finance');
  return html;
 }
 
