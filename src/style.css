@@ -484,3 +484,28 @@ input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px #20dfbd2
 @media(max-width:600px){
   .category-manage-art:has(.category-illustration){width:50px;height:50px}
 }
+
+
+/* Cashew category icons: crisp edges, soft textured backing without blur filters */
+.category-choice-icon:has(.category-illustration),
+.icon-pick:has(.category-illustration),
+.category-manage-art:has(.category-illustration){
+  background:
+    radial-gradient(circle at 25% 18%,#8af3df20 0,transparent 48%),
+    radial-gradient(circle at 80% 86%,#1cc7ae16 0,transparent 52%),
+    repeating-linear-gradient(135deg,#ffffff04 0 1px,transparent 1px 7px),
+    linear-gradient(145deg,#203943,#172c36 58%,#112630)!important;
+  border:1px solid #63e5d326!important;
+  box-shadow:0 4px 11px #06151c40,inset 0 1px 0 #ffffff10!important;
+}
+.category-choice-icon .category-illustration,
+.icon-pick .category-illustration,
+.category-manage-art .category-illustration,
+.tx-emoji-art .category-illustration{
+  filter:none!important;
+  image-rendering:auto;
+  transform:translateZ(0);
+}
+.category-choice-icon:has(.category-illustration){overflow:visible}
+.icon-pick:has(.category-illustration),
+.category-manage-art:has(.category-illustration){overflow:hidden}
