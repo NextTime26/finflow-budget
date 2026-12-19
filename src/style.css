@@ -949,3 +949,30 @@ body{
 @media(max-width:520px){.family-dashboard-hero{padding:15px;border-radius:20px}.family-title-copy h2{font-size:18px}.family-tabs{gap:3px;padding:4px;border-radius:15px}.family-tab{flex-direction:column;gap:3px;min-height:53px;font-size:8px;border-radius:11px}.family-tab>span{font-size:17px}.family-tab>i{top:0;right:1px}.family-person-chip{padding:5px 7px 5px 5px}.family-person-chip .avatar{width:26px;height:26px;flex-basis:26px}.family-invite-mini{padding:0 8px;font-size:9px}.family-settings-btn{height:35px;width:35px}}
 
 .content:has(.family-dashboard-hero)>.page-head>.btn{display:none!important}
+
+
+/* Private family goals, member wish vitrines and transfer entry */
+.family-person-self{appearance:none;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.family-person-self>i{font-style:normal;color:#a8e8d0;margin-left:4px}
+.family-accounts-shortcut{margin:0 0 15px;border-color:color-mix(in srgb,var(--green) 28%,var(--line));background:linear-gradient(145deg,color-mix(in srgb,var(--panel) 92%,var(--green) 8%),var(--panel))}
+.family-account-actions,.family-wish-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.family-account-mini{display:flex;align-items:center;gap:10px;padding:10px 2px;border-top:1px solid var(--line);font-size:12px}
+.family-account-mini b{font-weight:700;flex:1}.family-account-mini strong{font-variant-numeric:tabular-nums}
+.family-account-mini .account-dot{width:9px;height:9px;border-radius:50%}
+.family-wish-card{position:relative;min-width:0}
+.family-wish-card.is-received{opacity:.72}
+.family-wish-card.is-received:after{content:"✓";position:absolute;top:10px;right:10px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#2d9c70;color:#fff;font-weight:900;box-shadow:0 4px 12px #0004}
+.family-wish-copy{min-width:0}
+.family-wish-copy a{display:inline-flex;margin-top:3px}
+.family-wish-head-actions .btn{white-space:nowrap}
+.profile-wishlist{margin:4px 0 22px;padding:15px;border:1px solid var(--line);border-radius:18px;background:var(--panel2)}
+.profile-wishlist .panel-head{align-items:center;margin-bottom:12px}
+.profile-wish-card{min-width:0}
+.profile-wish-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.profile-wish-actions .text-btn,.wish-share-action{font-size:11px;padding:5px 7px}
+.wish-delete-btn{display:grid;place-items:center;width:27px;height:27px;margin-left:auto;border:1px solid #e66c7440;border-radius:9px;background:#e66c7414;color:#ff8b91;font-size:20px;line-height:1;cursor:pointer}
+.wish-share-action{margin-top:5px;color:var(--green)}
+.family-share-toggle{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--panel2)}
+.family-share-toggle input{width:19px;height:19px;accent-color:var(--green);flex:0 0 19px}
+.family-share-toggle span{display:grid;gap:3px}.family-share-toggle b{font-size:12px}.family-share-toggle small{font-size:10px;color:var(--muted)}
+@media(max-width:520px){.family-account-actions{width:100%;justify-content:space-between}.family-account-actions .btn{flex:1}.family-wish-head-actions{width:100%}.family-wish-head-actions .btn{flex:1;padding-left:9px;padding-right:9px}.profile-wishlist{padding:11px}.profile-wish-actions{gap:4px}}
