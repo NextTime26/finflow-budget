@@ -903,3 +903,16 @@ body{
 
 /* Family goals, wish board, confirmations and account ownership */
 .family-wish-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}.family-wish-card{overflow:hidden;border:1px solid var(--border);border-radius:20px;background:var(--panel2)}.family-wish-card>img,.family-wish-placeholder{width:100%;height:160px;object-fit:cover;display:grid;place-items:center;background:linear-gradient(145deg,#173e3b,#246d62);font-size:46px;color:#8ce4c5}.family-wish-copy{display:grid;gap:6px;padding:14px}.family-wish-copy small{color:var(--muted)}.family-wish-copy p{margin:0;color:var(--muted);font-size:13px}.family-wish-copy a{color:var(--green);font-weight:700;text-decoration:none}.family-confirmation-list{display:grid;gap:10px}.family-confirmation-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:13px;border:1px solid var(--border);border-radius:16px}.family-confirmation-row>div:first-child{display:grid;gap:4px;flex:1;min-width:130px}.family-confirmation-row small{color:var(--muted)}.family-confirmation-row>strong{font-variant-numeric:tabular-nums}.family-confirmation-row .task-actions{display:flex;gap:8px;flex-wrap:wrap}.family-goals-panel .goals-grid{margin-top:12px}.family-wishes-panel .family-wish-grid{margin-top:12px}.family-confirmations-panel .family-confirmation-list{margin-top:12px}
+
+/* Premium dimensional navigation and family heart mark */
+.nav-item{position:relative;isolation:isolate;border:1px solid transparent}
+.nav-icon{width:38px;height:36px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,color-mix(in srgb,var(--panel2) 90%,#fff 10%),var(--panel2));border:1px solid color-mix(in srgb,var(--line) 75%,#fff 25%);box-shadow:0 4px 8px #0002,inset 0 1px 0 #ffffff28;transition:transform .2s,box-shadow .2s,background .2s}
+.nav-icon svg{width:22px;height:22px;display:block;filter:drop-shadow(0 2px 2px #071a1238)}
+.nav-item:hover .nav-icon{transform:translateY(-2px);box-shadow:0 7px 12px #0003,inset 0 1px 0 #ffffff38}
+.nav-item.active{background:linear-gradient(100deg,#38c58c20,#38c58c08);border-color:#52d9a22b;box-shadow:inset 3px 0 #43d39a,0 5px 16px #071a1210;color:var(--green)}
+.nav-item.active .nav-icon{background:linear-gradient(145deg,#2c8e66,#15543c);border-color:#8bf2c24a;box-shadow:0 7px 13px #061b124d,inset 0 1px 0 #ffffff55,inset 0 -3px 6px #06281955}
+.nav-item.active .nav-icon svg{color:#d8ffeb;filter:drop-shadow(0 2px 2px #031c12aa)}
+.family-symbol{display:grid;place-items:center}
+.family-symbol svg{width:43px;height:43px;display:block;filter:drop-shadow(0 5px 5px #031e145c)}
+@media(max-width:760px){.sidebar nav{gap:3px}.nav-item{min-width:0;padding:5px 5px 6px;gap:3px;border-radius:13px;border:1px solid transparent;flex:1}.nav-icon{width:34px;height:29px;flex:0 0 34px;border-radius:10px;box-shadow:0 3px 7px #0002,inset 0 1px 0 #ffffff28}.nav-icon svg{width:21px;height:21px}.nav-item.active{background:linear-gradient(180deg,#38c58c19,#38c58c05);border-color:#52d9a226;box-shadow:inset 0 2px #43d39a,0 3px 10px #071a1212}.nav-item.active .nav-icon{transform:translateY(-2px);box-shadow:0 5px 9px #061b1244,inset 0 1px 0 #ffffff55,inset 0 -2px 5px #06281955}.family-symbol svg{width:39px;height:39px}}
+@media(prefers-reduced-motion:reduce){.nav-icon,.nav-item{transition:none}}
