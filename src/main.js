@@ -86,8 +86,8 @@ function currentTx(){return state.transactions.filter(t=>t.date?.slice(0,7)===mo
 function inDateRange(t,from,to){const d=String(t.date||'');return (!from||d>=from)&&(!to||d<=to);}
 function dateRangeControls(prefix,from,to){return `<div class="date-range-controls"><label><span>${tr('С даты','From')}</span><input type="date" id="${prefix}-from" value="${from||''}"></label><label><span>${tr('По дату','To')}</span><input type="date" id="${prefix}-to" value="${to||''}"></label></div>`;}
 function dayLabel(date){const d=new Date(`${date}T12:00:00`);return d.toLocaleDateString(state.settings.language==='ru'?'ru-RU':'en-US',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
-function income(){return sum(currentTx().filter(t=>t.type==='income'&&!t.familyInternalTransferId),t=>+t.amount)}
-function expenses(){return sum(currentTx().filter(t=>t.type==='expense'&&!t.familyInternalTransferId),t=>+t.amount)}
+function income(){return sum(currentTx().filter(t=>t.type==='income'),t=>+t.amount)}
+function expenses(){return sum(currentTx().filter(t=>t.type==='expense'),t=>+t.amount)}
 function totalBalance(){return sum(state.accounts,a=>+a.balance||0)}
 function recent(){return [...state.transactions].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,7)}
 function fmtDate(d){return new Date(`${d}T12:00:00`).toLocaleDateString(state.settings.language==='ru'?'ru-RU':'en-US',{day:'numeric',month:'short'});}
