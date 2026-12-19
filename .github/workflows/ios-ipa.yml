@@ -49,7 +49,7 @@ jobs:
 
       - name: Archive unsigned iOS app
         run: |
-          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -archivePath "$RUNNER_TEMP/Cashew.xcarchive" archive CODE_SIGNING_ALLOWED=NO
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -sdk iphoneos -archivePath "$RUNNER_TEMP/Cashew.xcarchive" archive CODE_SIGNING_ALLOWED=NO
 
       - name: Package unsigned IPA
         run: |
