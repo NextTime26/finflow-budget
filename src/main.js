@@ -93,7 +93,7 @@ function expenses(){return sum(currentTx().filter(t=>t.type==='expense'),t=>+t.a
 function totalBalance(){return sum(visibleAccounts(),a=>+a.balance||0)}
 function recent(){return [...personalTransactions()].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,7)}
 function fmtDate(d){return new Date(`${d}T12:00:00`).toLocaleDateString(state.settings.language==='ru'?'ru-RU':'en-US',{day:'numeric',month:'short'});}
-function icon(name){const icons={home:'⌂',transactions:'⇄',analytics:'▥',advice:'✦',goals:'◎',debts:'▤',family:'♧',settings:'⚙',wallet:'◈',plus:'＋',support:'↗'};return icons[name]||'•';}
+function icon(name){const icons={home:'⌂',transactions:'⇄',analytics:'▥',advice:'✦',goals:'◎',debts:'▤',family:'♡',settings:'⚙',wallet:'◈',plus:'＋',support:'↗'};return icons[name]||'•';}
 function navIcon(name){
  const paths={home:'<path d="m3.5 10 8.5-7 8.5 7v9a2 2 0 0 1-2 2h-4.8v-6.2h-3.4V21H5.5a2 2 0 0 1-2-2z"/>',transactions:'<path d="M4 7h15m0 0-4-4m4 4-4 4M20 17H5m0 0 4 4m-4-4 4-4"/>',analytics:'<path d="M4 19V9m5 10V4m5 15v-7m5 7V7"/>',goals:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="m12 12 5-5"/>',debts:'<rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M3.5 9h17m-12 5h4"/>',family:'<path d="M12 20s-8.5-4.8-8.5-11a4.7 4.7 0 0 1 8.5-2.7A4.7 4.7 0 0 1 20.5 9C20.5 15.2 12 20 12 20Z"/>'};
  return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+(paths[name]||paths.home)+'</g></svg>';
