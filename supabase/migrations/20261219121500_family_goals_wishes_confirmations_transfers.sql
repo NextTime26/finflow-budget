@@ -68,22 +68,13 @@ create index if not exists finflow_goal_contributions_goal_created
   on public.finflow_goal_contributions(goal_id, created_at desc);
 alter table public.finflow_goal_contributions enable row level security;
 revoke all on public.finflow_goal_contributions from anon, authenticated;
-grant select, insert on public.finflow_goal_contributions to authenticated;
+grant select on public.finflow_goal_contributions to authenticated;
 drop policy if exists goal_contributions_member_read on public.finflow_goal_contributions;
 create policy goal_contributions_member_read on public.finflow_goal_contributions
   for select to authenticated using (
     exists(select 1 from public.finflow_family_goals g
       where g.id=goal_id and public.finflow_is_member(g.household_id))
   );
-drop policy if exists goal_contributions_self_insert on public.finflow_goal_contributions;
-create policy goal_contributions_self_insert on public.finflow_goal_contributions
-  for insert to authenticated with check (
-    contributor_id=auth.uid() and status='pending' and
-    exists(select 1 from public.finflow_family_goals g where g.id=goal_id
-      and public.finflow_is_member(g.household_id)
-      and (g.owner_id=auth.uid() or g.is_shared))
-  );
-
 create table if not exists public.finflow_family_wishes (
   id uuid primary key default gen_random_uuid(),
   household_id uuid not null references public.finflow_households(id) on delete cascade,
