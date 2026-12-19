@@ -1,0 +1,5 @@
+-- Family goals, wish board, confirmations and internal family transfers.
+-- The corresponding schema is applied in the linked Supabase project.
+-- Account movements are performed atomically inside the household vault.
+-- The family owner confirms incoming goal contributions; task assignees choose
+-- their receiving account only after the task creator approves completion.
