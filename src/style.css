@@ -896,3 +896,7 @@ body{
  .tx-row{gap:8px}
  .tx-row strong{font-size:11px;white-space:nowrap}
 }
+
+/* Account transfer controls */
+.account-head-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.transfer-direction-mark{display:grid;place-items:center;width:34px;height:34px;margin:-2px auto;border-radius:50%;background:var(--panel2);color:var(--green);font-size:20px;font-weight:800;box-shadow:inset 0 1px 0 #ffffff18}.tx-emoji.transfer{display:grid;place-items:center;background:color-mix(in srgb,var(--green) 15%,transparent);color:var(--green);font-size:20px}.tx-row .tx-emoji.transfer{border-radius:14px}
+@media(max-width:600px){.account-head-actions{gap:8px}.account-head-actions .text-btn{font-size:12px}}
