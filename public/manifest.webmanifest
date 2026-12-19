@@ -1,7 +1,7 @@
 {
-  "name": "FinFlow — личные финансы",
-  "short_name": "FinFlow",
-  "description": "Личные и семейные финансы без хаоса",
+  "name": "Cashew — личные финансы",
+  "short_name": "Cashew",
+  "description": "Личные и семейные финансы под контролем",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#10131c",
@@ -9,15 +9,15 @@
   "lang": "ru",
   "icons": [
     {
-      "src": "/icon-192.png",
+      "src": "/branding/logozastavka1.jpg",
       "sizes": "192x192",
-      "type": "image/png",
+      "type": "image/jpeg",
       "purpose": "any maskable"
     },
     {
-      "src": "/icon-512.png",
+      "src": "/branding/logozastavka1.jpg",
       "sizes": "512x512",
-      "type": "image/png",
+      "type": "image/jpeg",
       "purpose": "any maskable"
     }
   ]
