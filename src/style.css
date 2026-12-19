@@ -916,3 +916,6 @@ body{
 .family-symbol svg{width:43px;height:43px;display:block;filter:drop-shadow(0 5px 5px #031e145c)}
 @media(max-width:760px){.sidebar nav{gap:3px}.nav-item{min-width:0;padding:5px 5px 6px;gap:3px;border-radius:13px;border:1px solid transparent;flex:1}.nav-icon{width:34px;height:29px;flex:0 0 34px;border-radius:10px;box-shadow:0 3px 7px #0002,inset 0 1px 0 #ffffff28}.nav-icon svg{width:21px;height:21px}.nav-item.active{background:linear-gradient(180deg,#38c58c19,#38c58c05);border-color:#52d9a226;box-shadow:inset 0 2px #43d39a,0 3px 10px #071a1212}.nav-item.active .nav-icon{transform:translateY(-2px);box-shadow:0 5px 9px #061b1244,inset 0 1px 0 #ffffff55,inset 0 -2px 5px #06281955}.family-symbol svg{width:39px;height:39px}}
 @media(prefers-reduced-motion:reduce){.nav-icon,.nav-item{transition:none}}
+
+.nav-badge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:auto;border-radius:999px;background:linear-gradient(145deg,#ff8e83,#e14f65);color:#fff;font-size:9px;font-weight:900;line-height:1;box-shadow:0 3px 8px #8f233c55,inset 0 1px 0 #ffffff66}
+@media(max-width:760px){.nav-badge{position:absolute;top:1px;right:calc(50% - 23px);min-width:16px;height:16px;padding:0 4px;margin:0;font-size:8px;box-shadow:0 2px 6px #8f233c66}}
