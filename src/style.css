@@ -398,3 +398,20 @@ input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px #20dfbd2
 .icon-pick .category-illustration{width:100%;height:100%;max-width:58px;max-height:58px}
 .category-choice-icon .category-illustration{width:100%;height:100%;object-fit:contain}
 .category-art-fallback{font-size:24px;color:var(--text)}
+
+
+/* Category art refresh: illustration-first, neutral surfaces */
+.category-choice-icon{width:54px;height:54px;min-width:54px;padding:0!important;display:grid;place-items:center;border-radius:15px;background:transparent!important;box-shadow:none!important;overflow:visible}
+.category-choice-icon .category-illustration{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;filter:drop-shadow(0 3px 4px #0002)}
+.icon-pick{padding:2px!important;border-radius:13px;background:transparent!important;box-shadow:none!important;border:1px solid var(--line)}
+.icon-pick .category-illustration{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;filter:drop-shadow(0 2px 3px #0002)}
+.category-manage .category-dot{width:50px;height:50px;min-width:50px;padding:2px;display:grid;place-items:center;border-radius:13px;background:transparent!important;font-size:0}
+.category-manage .category-dot .category-illustration{width:100%;height:100%;object-fit:contain}
+.quick-category-editor .icon-picker{max-height:230px}
+#category-form .icon-picker{max-height:240px}
+/* Date range: symmetric two-column layout without a clipped separator */
+.date-range-controls{display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr);align-items:end;gap:8px;padding:14px;margin:14px 0 18px}
+.date-range-controls label{width:100%;min-width:0;flex:initial;gap:7px}
+.date-range-controls input{box-sizing:border-box;display:block;width:100%;min-width:0;min-height:44px;padding:0 9px;border-radius:11px}
+.date-range-dash{align-self:end;justify-self:center;padding:0 0 14px;line-height:1;font-size:13px;white-space:nowrap}
+@media(max-width:390px){.date-range-controls{gap:6px;padding:12px 10px;grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr)}.date-range-controls input{font-size:12px;padding-inline:6px}.date-range-dash{padding-bottom:14px}.category-choice-icon{width:50px;height:50px;min-width:50px}}
