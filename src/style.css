@@ -998,3 +998,6 @@ body[data-family-tab="wishes"] .family-tab-content .family-transactions-panel,
 body[data-family-tab="confirmations"] .family-tab-content .family-personal-ops,
 body[data-family-tab="confirmations"] .family-tab-content .family-member-spending-panel,
 body[data-family-tab="confirmations"] .family-tab-content .family-transactions-panel{display:none!important}
+
+
+body[data-family-tab] .page-head>.btn{display:none!important}
