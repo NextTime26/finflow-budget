@@ -976,3 +976,15 @@ body{
 .family-share-toggle input{width:19px;height:19px;accent-color:var(--green);flex:0 0 19px}
 .family-share-toggle span{display:grid;gap:3px}.family-share-toggle b{font-size:12px}.family-share-toggle small{font-size:10px;color:var(--muted)}
 @media(max-width:520px){.family-account-actions{width:100%;justify-content:space-between}.family-account-actions .btn{flex:1}.family-wish-head-actions{width:100%}.family-wish-head-actions .btn{flex:1;padding-left:9px;padding-right:9px}.profile-wishlist{padding:11px}.profile-wish-actions{gap:4px}}
+
+
+.wish-profile-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px}
+.wish-profile-tile{display:flex;align-items:center;gap:11px;min-width:0;padding:12px;border:1px solid var(--line);border-radius:15px;background:var(--panel2);color:var(--text);text-align:left;cursor:pointer;transition:transform .16s,border-color .16s,background .16s}
+.wish-profile-tile:active{transform:scale(.99)}
+.wish-profile-tile:hover{border-color:color-mix(in srgb,var(--green) 42%,var(--line));background:color-mix(in srgb,var(--panel2) 88%,var(--green) 12%)}
+.wish-profile-tile .avatar{width:38px;height:38px;flex:0 0 38px}
+.wish-profile-copy{display:grid;gap:3px;min-width:0;flex:1}
+.wish-profile-copy b{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wish-profile-copy small{font-size:10px;color:var(--muted)}
+.wish-profile-tile>strong{font-size:10px;color:var(--green);white-space:nowrap}
+@media(max-width:520px){.wish-profile-list{grid-template-columns:minmax(0,1fr)}}
