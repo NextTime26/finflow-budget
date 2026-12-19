@@ -1,7 +1,7 @@
 {
-  "name": "FinFlow — личные финансы",
-  "short_name": "FinFlow",
-  "description": "Личные и семейные финансы без хаоса",
+  "name": "Cashew — личные финансы",
+  "short_name": "Cashew",
+  "description": "Личные и семейные финансы под контролем",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#10131c",
