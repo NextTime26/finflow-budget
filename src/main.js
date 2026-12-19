@@ -368,8 +368,9 @@ else if(modal?.name==='family-contribution')body=`<div class="modal-head"><div><
 else if(modal?.name==='family-contribution-confirm')body=`<div class="modal-head"><div><h2>${tr('Подтвердить получение','Confirm receipt')}</h2><p>${tr('Выбери счёт, на который фактически поступили деньги.','Choose the account where the money was actually received.')}</p></div><button class="icon-btn" data-action="close">×</button></div><form id="family-contribution-confirm-form"><input type="hidden" name="contribution_id" value="${esc(modal.contributionId)}"><label>${tr('Зачислить на счёт','Credit to account')}<select name="to_account_id" required>${state.accounts.filter(a=>a.ownerId===session?.user?.id).map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('')}</select></label><button class="btn primary full">${tr('Подтвердить получение','Confirm receipt')}</button></form>`;
 else if(modal?.name==='family-task-payout')body=`<div class="modal-head"><div><h2>${tr('Получить награду','Receive reward')}</h2><p>${tr('Создатель задания подтвердил выполнение. Выбери свой счёт для зачисления.','The task creator approved completion. Choose your account for the reward.')}</p></div><button class="icon-btn" data-action="close">×</button></div><form id="family-task-payout-form"><input type="hidden" name="task_id" value="${esc(modal.taskId)}"><label>${tr('На какой счёт зачислить','Credit to account')}<select name="account_id" required>${state.accounts.filter(a=>a.ownerId===session?.user?.id).map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('')}</select></label><button class="btn primary full">${tr('Зачислить награду','Credit reward')}</button></form>`;
 else if(modal==='family-name')body=`<div class="modal-head"><div><h2>${tr('Название семьи','Family name')}</h2><p>${tr('Придумайте своё имя — его увидят все участники.','Choose a name everyone in the family will see.')}</p></div><button class="icon-btn" data-action="close">×</button></div><form id="family-name-form"><label>${tr('Название','Name')}<input name="name" maxlength="48" required value="${esc(state.family?.name||tr('Моя семья','My family'))}" placeholder="${tr('Например, Ивановы супер тим','For example, The Ivanovs')}"></label><button class="btn primary full">${tr('Сохранить название','Save name')}</button></form>`;
+else if(modal?.name==='family-display-name')body=`<div class="modal-head"><div><h2>${tr('Как тебя будут видеть?','Your family display name')}</h2><p>${tr('Вместо почты и технического ID участники увидят это имя.','Family members will see this instead of your email or technical ID.')}</p></div><button class="icon-btn" data-action="close">×</button></div><form id="family-display-name-form"><label>${tr('Имя в семье','Family name')}<input name="display_name" maxlength="32" minlength="2" required value="${esc(familyMembers.find(m=>m.id===session?.user?.id)?.name||state.profile.name||'')}" placeholder="${tr('Например, Артём','e.g. Alex')}"></label><button class="btn primary full">${tr('Сохранить имя','Save name')}</button></form>`;
 else if(modal==='balance')body=`<div class="modal-head"><div><h2>${tr('Изменить общий баланс','Edit total balance')}</h2><p>${tr('Укажи фактическую сумму. Операция пополнения или списания не создаётся.','Enter the actual total. No income or expense transaction will be created.')}</p></div><button class="icon-btn" data-action="close">×</button></div><form id="balance-form"><label>${tr('Фактический общий баланс','Actual total balance')}<input name="amount" type="number" step="0.01" required value="${totalBalance()}"></label><button class="btn primary full">${tr('Сохранить баланс','Save balance')}</button></form>`;else if(modal==='budget')body=`<div class="modal-head"><div><h2>${tr('Бюджет месяца','Monthly budget')}</h2><p>${tr('Установи общий лимит расходов','Set your total spending limit')}</p></div><button class="icon-btn" data-action="close">×</button></div><form id="budget-form"><label>${tr('Лимит расходов','Spending limit')}<input name="amount" type="number" min="1" required value="${state.budget||''}" placeholder="60000"></label><button class="btn primary full">${tr('Сохранить лимит','Save limit')}</button></form>`;
-else if(modal==='goal')body=`<div class="modal-head"><div><h2>${tr('Новая цель','New goal')}</h2><p>${tr('Определи, к чему хочешь прийти','Define what you are saving for')}</p></div><button class="icon-btn" data-action="close">×</button></div><form id="goal-form"><label>${tr('Название цели','Goal name')}<input name="name" required placeholder="${tr('Например, отпуск','e.g. Holiday')}"></label><div class="form-grid"><label>${tr('Нужная сумма','Target amount')}<input name="target" type="number" min="1" required></label><label>${tr('Уже накоплено','Already saved')}<input name="saved" type="number" min="0" value="0"></label></div><button class="btn primary full">${tr('Создать цель','Create goal')}</button></form>`;
+else if(modal==='goal')body=`<div class="modal-head"><div><h2>${tr('Новая цель','New goal')}</h2><p>${tr('Она будет видна только тебе. Поделиться можно будет позже.','Private by default. You can share it later.')}</p></div><button class="icon-btn" data-action="close">×</button></div><form id="goal-form"><label>${tr('Название цели','Goal name')}<input name="name" required placeholder="${tr('Например, отпуск','e.g. Holiday')}"></label><div class="form-grid"><label>${tr('Нужная сумма','Target amount')}<input name="target" type="number" min="1" required></label><label>${tr('Уже накоплено','Already saved')}<input name="saved" type="number" min="0" value="0"></label></div><button class="btn primary full">${tr('Создать личную цель','Create private goal')}</button></form>`;
 else if(modal==='debt')body=`<div class="modal-head"><div><h2>${tr('Новое обязательство','New debt')}</h2><p>${tr('Кредит, ипотека или долг','Loan, mortgage or debt')}</p></div><button class="icon-btn" data-action="close">×</button></div><form id="debt-form"><label>${tr('Название','Name')}<input name="name" required placeholder="${tr('Например, Ипотека','e.g. Mortgage')}"></label><div class="form-grid"><label>${tr('Остаток долга','Balance')}<input name="balance" type="number" min="1" required></label><label>${tr('Ставка, %','Rate, %')}<input name="rate" type="number" min="0" step="0.1" value="0"></label><label>${tr('Платёж в месяц','Monthly payment')}<input name="payment" type="number" min="0" value="0"></label></div><button class="btn primary full">${tr('Сохранить долг','Save debt')}</button></form>`;
 else if(modal?.name==='debt-optimizer'){
  const method=modal.method||'avalanche';
@@ -474,7 +475,71 @@ async function addTransaction(form){
  showToast(result?.warning?tr('Операция сохранена, но категории не синхронизировались.','Transaction saved, but categories did not sync.'):tr('Операция сохранена.','Transaction saved.'));
 }
 
-async function saveFamilyWish(form){if(!state.family?.id||!session||!supabase){showToast(tr('Для списка желаний нужен семейный аккаунт.','A family account is required for the wishlist.'));return;}const fd=new FormData(form);const name=String(fd.get('name')||'').trim();const file=fd.get('photo');if(!name){showToast(tr('Укажи название желания.','Enter a wish name.'));return;}let photo_path='';if(file&&file.size){if(file.size>2*1024*1024){showToast(tr('Фотография должна быть не больше 2 МБ.','Photo must be 2 MB or smaller.'));return;}if(!['image/jpeg','image/png','image/webp'].includes(file.type)){showToast(tr('Поддерживаются JPG, PNG и WebP.','Use JPG, PNG or WebP.'));return;}const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';photo_path=state.family.id+'/'+session.user.id+'/'+uid()+'.'+ext;const up=await supabase.storage.from('family-wishes').upload(photo_path,file,{contentType:file.type,upsert:false});if(up.error){showToast(up.error.message);return;}}const {error}=await supabase.from('finflow_family_wishes').insert({household_id:state.family.id,owner_id:session.user.id,name,estimated_cost:Number(fd.get('estimated_cost'))||null,product_url:String(fd.get('product_url')||'').trim(),photo_path,note:String(fd.get('note')||'').trim()});if(error){if(photo_path)await supabase.storage.from('family-wishes').remove([photo_path]);showToast(error.message);return;}await loadFamilySpaceData();modal=null;render();showToast(tr('Желание добавлено.','Wish added.'));}
+async function compressFamilyWishPhoto(file){
+ if(!file||!file.size)return null;
+ try{
+  if(typeof createImageBitmap!=='function')return file;
+  const bitmap=await createImageBitmap(file);
+  const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));
+  const canvas=document.createElement('canvas');
+  canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+  const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close?.();
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.84));
+  return blob?new File([blob],'wish-photo.jpg',{type:'image/jpeg',lastModified:Date.now()}):file;
+ }catch{return file;}
+}
+async function saveFamilyWish(form){
+ if(!state.family?.id||!session||!supabase){showToast(tr('Для списка желаний нужен семейный аккаунт.','A family account is required for the wishlist.'));return;}
+ const fd=new FormData(form),wishId=String(fd.get('wish_id')||''),existing=wishId?familyWishes.find(w=>w.id===wishId):null;
+ const name=String(fd.get('name')||'').trim(),file=fd.get('photo');
+ if(!name){showToast(tr('Укажи название желания.','Enter a wish name.'));return;}
+ if(file&&file.size>5*1024*1024){showToast(tr('Фотография должна быть не больше 5 МБ.','Photo must be 5 MB or smaller.'));return;}
+ if(file&&file.size&&!['image/jpeg','image/png','image/webp'].includes(file.type)){showToast(tr('Поддерживаются JPG, PNG и WebP.','Use JPG, PNG or WebP.'));return;}
+ let photo_path=existing?.photo_path||'';
+ if(file&&file.size){
+  const prepared=await compressFamilyWishPhoto(file);
+  if(prepared.size>5*1024*1024){showToast(tr('После обработки фото всё ещё больше 5 МБ. Выбери другое.','The processed image is still larger than 5 MB. Choose another.'));return;}
+  photo_path=state.family.id+'/'+session.user.id+'/'+uid()+'.jpg';
+  const up=await supabase.storage.from('family-wishes').upload(photo_path,prepared,{contentType:prepared.type||'image/jpeg',upsert:false});
+  if(up.error){showToast(up.error.message);return;}
+ }
+ const payload={name,estimated_cost:Number(fd.get('estimated_cost'))||null,product_url:String(fd.get('product_url')||'').trim(),photo_path,note:String(fd.get('note')||'').trim(),is_shared:fd.get('is_shared')==='true'};
+ let result;
+ if(existing)result=await supabase.from('finflow_family_wishes').update(payload).eq('id',wishId).eq('owner_id',session.user.id);
+ else result=await supabase.from('finflow_family_wishes').insert({household_id:state.family.id,owner_id:session.user.id,...payload,status:'active'});
+ if(result.error){if(file&&file.size&&photo_path!==existing?.photo_path)await supabase.storage.from('family-wishes').remove([photo_path]);showToast(result.error.message);return;}
+ if(existing?.photo_path&&photo_path!==existing.photo_path)await supabase.storage.from('family-wishes').remove([existing.photo_path]);
+ await loadFamilySpaceData();modal={name:'family-member-profile',id:session.user.id};render();
+ showToast(existing?tr('Желание обновлено.','Wish updated.'):tr('Желание добавлено в твою витрину.','Wish added to your wishlist.'));
+}
+async function deleteFamilyWish(id){
+ const wish=familyWishes.find(w=>w.id===id);if(!wish||wish.owner_id!==session?.user?.id)return;
+ if(!confirm(tr('Удалить это желание?','Delete this wish?')))return;
+ const {error}=await supabase.from('finflow_family_wishes').delete().eq('id',id).eq('owner_id',session.user.id);
+ if(error){showToast(error.message);return;}
+ if(wish.photo_path)await supabase.storage.from('family-wishes').remove([wish.photo_path]);
+ await loadFamilySpaceData();modal={name:'family-member-profile',id:session.user.id};render();showToast(tr('Желание удалено.','Wish deleted.'));
+}
+async function updateFamilyWish(id,patch){
+ const {error}=await supabase.from('finflow_family_wishes').update(patch).eq('id',id).eq('owner_id',session.user.id);
+ if(error){showToast(error.message);return;}
+ await loadFamilySpaceData();modal={name:'family-member-profile',id:session.user.id};render();
+}
+async function shareFamilyGoal(id){
+ const goal=familyGoals.find(g=>g.id===id);if(!goal||goal.owner_id!==session?.user?.id)return;
+ const {error}=await supabase.from('finflow_family_goals').update({is_shared:true}).eq('id',id).eq('owner_id',session.user.id);
+ if(error){showToast(error.message);return;}
+ await loadFamilySpaceData();render();showToast(tr('Цель опубликована в семейном пространстве.','Goal shared with the family.'));
+}
+async function saveFamilyDisplayName(form){
+ const name=String(new FormData(form).get('display_name')||'').trim();
+ if(name.length<2||name.length>32){showToast(tr('Имя должно содержать от 2 до 32 символов.','Name must be 2–32 characters.'));return;}
+ const {data,error}=await supabase.rpc('set_finflow_member_display_name',{p_household_id:state.family.id,p_display_name:name});
+ if(error){showToast(error.message);return;}
+ const me=familyMembers.find(m=>m.id===session.user.id);if(me)me.name=data||name;
+ if(state.family?.members){const self=state.family.members.find(m=>m.id===session.user.id);if(self)self.name=data||name;}
+ state.profile.name=data||name;save();modal=null;render();showToast(tr('Имя в семье обновлено.','Family display name updated.'));
+}
 async function requestGoalContribution(form){const fd=new FormData(form);const {error}=await supabase.rpc('request_finflow_goal_contribution',{p_goal_id:fd.get('goal_id'),p_amount:Number(fd.get('amount')),p_from_account_id:String(fd.get('from_account_id')),p_note:String(fd.get('note')||'')});if(error){showToast(error.message);return;}await loadFamilySpaceData();modal=null;render();showToast(tr('Взнос отправлен создателю цели на подтверждение.','Contribution sent to the goal owner for confirmation.'));}
 async function confirmGoalContribution(form){const fd=new FormData(form);const {error}=await supabase.rpc('confirm_finflow_goal_contribution',{p_contribution_id:fd.get('contribution_id'),p_to_account_id:fd.get('to_account_id')});if(error){showToast(error.message);return;}await cloudLoad();await loadFamilySpaceData();modal=null;render();showToast(tr('Взнос подтверждён и зачислен.','Contribution confirmed and credited.'));}
 async function transferFamilyFunds(form){const fd=new FormData(form);const {error}=await supabase.rpc('transfer_finflow_family_funds',{p_household_id:state.family.id,p_recipient_id:fd.get('recipient_id'),p_from_account_id:fd.get('from_account_id'),p_to_account_id:fd.get('to_account_id'),p_amount:Number(fd.get('amount')),p_note:String(fd.get('note')||'')});if(error){showToast(error.message);return;}await cloudLoad();modal=null;render();showToast(tr('Перевод участнику выполнен.','Family transfer completed.'));}
