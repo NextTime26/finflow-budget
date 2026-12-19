@@ -1,0 +1,8 @@
+{
+  "appId": "com.finflow.cashew",
+  "appName": "Cashew",
+  "webDir": "dist",
+  "ios": {
+    "contentInset": "automatic"
+  }
+}
