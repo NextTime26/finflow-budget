@@ -841,3 +841,22 @@ body{
   .btn{min-height:42px;border-radius:14px}
   .modal{border-radius:24px;padding:19px}
 }
+
+
+/* Cashew balance editing and category budget progress */
+.balance-value-row{display:flex;align-items:center;gap:10px;position:relative;z-index:2}
+.balance-value-row h2{margin:0}
+.balance-edit{width:30px;height:30px;display:grid;place-items:center;flex:0 0 auto;border:1px solid #8cebc04a;border-radius:10px;color:#b9f5d6;background:linear-gradient(145deg,#286d4b,#15442f);box-shadow:0 4px 10px #020d0940,inset 0 1px 0 #ffffff25;font-size:14px;cursor:pointer;transition:transform .18s,filter .18s}
+.balance-edit:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.category-limit-tag{color:var(--green)!important;font-weight:800;font-size:10px!important}
+.category-budgets-panel{margin:16px 0}
+.category-budget-list{display:grid;gap:17px}
+.category-budget-row{display:grid;gap:8px}
+.category-budget-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.category-budget-top>div{display:grid;gap:4px;min-width:0}
+.category-budget-top b{font-size:13px}
+.category-budget-top small,.category-budget-meta{font-size:11px;color:var(--muted)}
+.category-budget-top strong{font-size:12px;text-align:right;white-space:nowrap}
+.category-budget-row .progress{height:9px}
+.category-budget-row .progress i.over-limit{background:linear-gradient(90deg,#ff9b82,#ff647b);box-shadow:0 0 13px #ff647b55}
+@media(max-width:600px){.balance-value-row{gap:7px}.balance-edit{width:27px;height:27px;border-radius:9px}.category-budget-top{align-items:flex-start}.category-budget-top strong{font-size:11px}}
