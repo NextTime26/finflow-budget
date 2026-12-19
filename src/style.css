@@ -984,3 +984,17 @@ body[data-family-tab="confirmations"] .family-tab-content .plans-callout{display
 .family-permission{padding:14px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,var(--panel2),var(--panel));box-shadow:inset 0 1px 0 #ffffff0b}
 .family-permission b{font-size:11px}.family-permission small{font-size:9px;line-height:1.45}
 @media(max-width:520px){.family-dashboard-hero{padding:16px;border-radius:20px}.family-title-copy h2{font-size:18px}.family-tabs{gap:4px;padding:4px;border-radius:16px}.family-tab{flex-direction:column;gap:3px;min-height:53px;font-size:8px;border-radius:12px}.family-tab>span{font-size:17px}.family-tab>i{top:0;right:1px}.family-person-chip{padding:6px 8px 6px 6px}.family-person-chip .avatar{width:27px;height:27px;flex-basis:27px}.family-invite-mini{padding:0 9px;font-size:9px}.family-settings-btn{height:36px;width:36px}}
+
+
+body[data-family-tab="tasks"] .family-tab-content .family-personal-ops,
+body[data-family-tab="tasks"] .family-tab-content .family-member-spending-panel,
+body[data-family-tab="tasks"] .family-tab-content .family-transactions-panel,
+body[data-family-tab="goals"] .family-tab-content .family-personal-ops,
+body[data-family-tab="goals"] .family-tab-content .family-member-spending-panel,
+body[data-family-tab="goals"] .family-tab-content .family-transactions-panel,
+body[data-family-tab="wishes"] .family-tab-content .family-personal-ops,
+body[data-family-tab="wishes"] .family-tab-content .family-member-spending-panel,
+body[data-family-tab="wishes"] .family-tab-content .family-transactions-panel,
+body[data-family-tab="confirmations"] .family-tab-content .family-personal-ops,
+body[data-family-tab="confirmations"] .family-tab-content .family-member-spending-panel,
+body[data-family-tab="confirmations"] .family-tab-content .family-transactions-panel{display:none!important}
