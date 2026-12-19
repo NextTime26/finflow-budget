@@ -1,0 +1,7 @@
+-- Avoid counting a same-account movement as a real savings contribution.
+-- The full confirm_finflow_goal_contribution implementation is maintained in
+-- 20261219121600_family_goal_confirmation_functions.sql.
+-- Add this guard to that function before account balance updates:
+-- if v_c.from_account_id=p_to_account_id then
+--   raise exception 'Для перевода на цель выбери другой счёт';
+-- end if;
