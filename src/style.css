@@ -947,3 +947,5 @@ body{
 @keyframes familyPanelIn{from{opacity:.72;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
 .family-tabs+ [data-family-section],.family-tabs~[data-family-section]{margin-top:0}
 @media(max-width:520px){.family-dashboard-hero{padding:15px;border-radius:20px}.family-title-copy h2{font-size:18px}.family-tabs{gap:3px;padding:4px;border-radius:15px}.family-tab{flex-direction:column;gap:3px;min-height:53px;font-size:8px;border-radius:11px}.family-tab>span{font-size:17px}.family-tab>i{top:0;right:1px}.family-person-chip{padding:5px 7px 5px 5px}.family-person-chip .avatar{width:26px;height:26px;flex-basis:26px}.family-invite-mini{padding:0 8px;font-size:9px}.family-settings-btn{height:35px;width:35px}}
+
+.content:has(.family-dashboard-hero)>.page-head>.btn{display:none!important}
