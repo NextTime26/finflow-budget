@@ -89,14 +89,14 @@ function icon(name){const icons={home:'⌂',transactions:'⇄',analytics:'▥',a
 const nav=[['home','Главная','Home'],['transactions','Операции','Transactions'],['analytics','Аналитика','Analytics'],['goals','Цели','Goals'],['debts','Кредиты','Debts'],['family','Семья','Family']];
 
 function render(){
-  if(!authReady){document.getElementById('app').innerHTML='<div class="boot-screen"><div class="brand-mark"><img src="/cashew-mark.svg" alt="Cashew"></div><b>Cashew</b><span>'+tr('Загружаем защищённые данные…','Loading secure data…')+'</span></div>';return;}
+  if(!authReady){document.getElementById('app').innerHTML='<div class="boot-screen"><div class="brand-mark"><img src="/branding/logozastavka1.jpg" alt="Cashew"></div><b>Cashew</b><span>'+tr('Загружаем защищённые данные…','Loading secure data…')+'</span></div>';return;}
   const categorySeen=new Set();state.categories=(state.categories||defaultCategories()).filter(c=>{const k=`${c.type}:${String(c.name||'').trim().toLowerCase()}`;if(categorySeen.has(k))return false;categorySeen.add(k);return true;});
   document.documentElement.dataset.theme=state.settings.theme==='system'?(window.matchMedia?.('(prefers-color-scheme: light)').matches?'light':'dark'):state.settings.theme;
   document.documentElement.lang=state.settings.language;
   document.getElementById('app').innerHTML=`
   <div class="shell">
     <aside class="sidebar">
-      <div class="brand"><div class="brand-mark"><img src="/cashew-mark.svg" alt="Cashew"></div><div><b>Cashew</b><small>${tr('Деньги под контролем','Money in control')}</small></div></div>
+      <div class="brand"><div class="brand-mark"><img src="/branding/logozastavka1.jpg" alt="Cashew"></div><div><b>Cashew</b><small>${tr('Деньги под контролем','Money in control')}</small></div></div>
       <div class="workspace"><div class="workspace-icon">${icon('wallet')}</div><div><b>${esc(state.profile.name||'Cashew')}</b><small>${session?esc(session.user.email||'Аккаунт'):tr('Локальный режим','Guest mode')}</small></div><span class="tiny-dot"></span></div>
       <div class="nav-label">${tr('РАБОЧЕЕ ПРОСТРАНСТВО','WORKSPACE')}</div>
       <nav>${nav.map(([id,ru,en])=>`<button class="nav-item ${page===id?'active':''}" data-page="${id}"><span class="nav-icon">${icon(id)}</span><span>${tr(ru,en)}</span></button>`).join('')}</nav>
@@ -107,7 +107,7 @@ function render(){
       </div>
     </aside>
     <main class="main">
-      <header class="topbar"><div class="mobile-brand"><div class="brand-mark"><img src="/cashew-mark.svg" alt="Cashew"></div><b>Cashew</b></div><div class="crumb">${tr('Cashew','My budget')} <span>/</span> ${tr(nav.find(n=>n[0]===page)?.[1]||'Тарифы',nav.find(n=>n[0]===page)?.[2]||'Plans')}</div><div class="top-actions"><span class="sync-pill">● ${session?tr('Синхронизировано','Synced'):tr('На этом устройстве','On this device')}</span><button class="icon-btn" data-action="theme">${state.settings.theme==='dark'?'☼':'☾'}</button><button class="icon-btn settings-gear" data-action="settings" aria-label="${tr('Открыть настройки','Open settings')}" title="${tr('Настройки','Settings')}">⚙</button><button class="avatar small profile-avatar" type="button" data-action="profile" aria-label="${tr('Профиль','Profile')}" title="${tr('Профиль','Profile')}">${(state.profile.name||'C').slice(0,1).toUpperCase()}</button></div></header>
+      <header class="topbar"><div class="mobile-brand"><div class="brand-mark"><img src="/branding/logozastavka1.jpg" alt="Cashew"></div><b>Cashew</b></div><div class="crumb">${tr('Cashew','My budget')} <span>/</span> ${tr(nav.find(n=>n[0]===page)?.[1]||'Тарифы',nav.find(n=>n[0]===page)?.[2]||'Plans')}</div><div class="top-actions"><span class="sync-pill">● ${session?tr('Синхронизировано','Synced'):tr('На этом устройстве','On this device')}</span><button class="icon-btn" data-action="theme">${state.settings.theme==='dark'?'☼':'☾'}</button><button class="icon-btn settings-gear" data-action="settings" aria-label="${tr('Открыть настройки','Open settings')}" title="${tr('Настройки','Settings')}">⚙</button><button class="avatar small profile-avatar" type="button" data-action="profile" aria-label="${tr('Профиль','Profile')}" title="${tr('Профиль','Profile')}">${(state.profile.name||'C').slice(0,1).toUpperCase()}</button></div></header>
       <section class="content">${pageView()}</section>
     </main>
   </div>
