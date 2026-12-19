@@ -919,3 +919,31 @@ body{
 
 .nav-badge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:auto;border-radius:999px;background:linear-gradient(145deg,#ff8e83,#e14f65);color:#fff;font-size:9px;font-weight:900;line-height:1;box-shadow:0 3px 8px #8f233c55,inset 0 1px 0 #ffffff66}
 @media(max-width:760px){.nav-badge{position:absolute;top:1px;right:calc(50% - 23px);min-width:16px;height:16px;padding:0 4px;margin:0;font-size:8px;box-shadow:0 2px 6px #8f233c66}}
+
+
+/* Family navigation rebuilt on top of the stable legacy screen */
+.family-dashboard-hero{position:relative;overflow:hidden;padding:19px;border-radius:23px;margin:10px 0 14px;background:radial-gradient(ellipse at 92% 8%,#62e3b52b,transparent 42%),linear-gradient(135deg,#202c3c 0%,#1b2b39 48%,#25234a 100%);border:1px solid #ffffff16;box-shadow:0 16px 34px #02071145,inset 0 1px 0 #ffffff20;color:#f5fbff}
+.family-hero-top{display:flex;align-items:center;gap:14px}
+.family-dashboard-hero .family-symbol{width:56px;height:56px;flex:0 0 56px;border-radius:18px;background:linear-gradient(145deg,#ffffff26,#ffffff08);border:1px solid #ffffff22;box-shadow:0 8px 18px #0003,inset 0 1px 0 #ffffff40}
+.family-title-copy{min-width:0}.family-title-copy .eyebrow{font-size:9px;letter-spacing:1.6px;color:#a8e8d0}
+.family-title-copy h2{font:800 21px Manrope;margin:4px 0}.family-title-copy p{font-size:11px;color:#b9c9d6;margin:0}
+.family-dashboard-hero .family-name-edit{width:28px;height:28px;border-radius:9px;background:#ffffff16;color:#fff}
+.family-people-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:13px;border-top:1px solid #ffffff18}
+.family-person-chip{display:flex;align-items:center;gap:7px;padding:6px 10px 6px 6px;border-radius:14px;background:linear-gradient(145deg,#ffffff1b,#ffffff0a);border:1px solid #ffffff20;box-shadow:0 5px 12px #0002,inset 0 1px 0 #ffffff20}
+.family-person-chip .avatar{width:29px;height:29px;flex:0 0 29px;background:linear-gradient(145deg,#5ed7a7,#257c65);color:#08251c;font-size:12px}
+.family-person-chip b,.family-person-chip small{display:block}.family-person-chip b{font-size:10px;color:#f4fbff}.family-person-chip small{font-size:8px;color:#b5c5d3;margin-top:2px}
+.family-people-spacer{flex:1}
+.family-invite-mini,.family-settings-btn{height:38px;border-radius:13px;border:1px solid #ffffff26;background:linear-gradient(145deg,#ffffff1d,#ffffff0a);color:#eafaf3;padding:0 12px;font-size:10px;font-weight:800;box-shadow:0 6px 14px #0002,inset 0 1px 0 #ffffff25;cursor:pointer}
+.family-settings-btn{width:39px;padding:0;font-size:17px}
+.family-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:0 0 16px;padding:5px;border-radius:18px;background:var(--panel2);border:1px solid var(--line);box-shadow:inset 0 2px 5px #0002,0 6px 16px #0001}
+.family-tab{position:relative;display:flex;min-width:0;align-items:center;justify-content:center;gap:6px;min-height:47px;padding:7px 4px;border:1px solid transparent;border-radius:13px;background:transparent;color:var(--muted);font:700 10px Manrope;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.family-tab>span{font-size:17px;line-height:1}.family-tab>i{position:absolute;top:2px;right:4px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--green);color:#09241a;font:800 9px/16px Manrope;font-style:normal}
+.family-tab.active{color:var(--text);background:linear-gradient(145deg,color-mix(in srgb,var(--green) 24%,var(--panel)),var(--panel));border-color:color-mix(in srgb,var(--green) 38%,var(--line));box-shadow:0 6px 13px #0002,inset 0 1px 0 #ffffff20}
+.family-tab.active>span{color:var(--green);filter:drop-shadow(0 2px 3px #0004)}
+.family-tab:active{transform:scale(.98)}
+.family-hero-legacy{display:none!important}
+[data-family-section][hidden]{display:none!important}
+[data-family-section]:not([hidden]){animation:familyPanelIn .18s ease-out}
+@keyframes familyPanelIn{from{opacity:.72;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+.family-tabs+ [data-family-section],.family-tabs~[data-family-section]{margin-top:0}
+@media(max-width:520px){.family-dashboard-hero{padding:15px;border-radius:20px}.family-title-copy h2{font-size:18px}.family-tabs{gap:3px;padding:4px;border-radius:15px}.family-tab{flex-direction:column;gap:3px;min-height:53px;font-size:8px;border-radius:11px}.family-tab>span{font-size:17px}.family-tab>i{top:0;right:1px}.family-person-chip{padding:5px 7px 5px 5px}.family-person-chip .avatar{width:26px;height:26px;flex-basis:26px}.family-invite-mini{padding:0 8px;font-size:9px}.family-settings-btn{height:35px;width:35px}}
