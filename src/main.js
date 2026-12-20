@@ -242,7 +242,7 @@ function familyPageLegacy(){
  const canInvite=session&&session.user.id===f.ownerId;
  const canManageTasks=canInvite||familyPermissions.manage_tasks===true||familyPermissions.manage===true;
  const canSee=familyPermissions.view!==false;
- const canSeeAnalytics=familyPermissions.view_analytics!==false||familyPermissions.manage===true;
+ const canSeeAnalytics=canSee||familyPermissions.manage===true;
  const spenders=byMember.filter(m=>m.expense>0).sort((a,b)=>b.expense-a.expense);
  const recentExpenses=[...monthTx].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,60);
  return `${pageHead(tr('Семейный бюджет','Family budget'),tr('Общая картина денег и прозрачность по каждому участнику.','A shared financial picture with transparency for every member.'),canInvite?`<button class="btn primary" data-action="invite" ${members.length>=familyLimit()?'disabled':''}>＋ ${tr('Пригласить','Invite')}</button>`:'')}
@@ -422,7 +422,7 @@ else if(modal==='account-limit')body=`<div class="modal-head"><div><h2>${tr('Л�
 return `<div class="modal-backdrop" data-action="backdrop"><div class="modal">${body}</div></div>`;}
 
 function showToast(message){const el=document.getElementById('toast');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3200);}
-function setPage(p){if(p==='family'&&page!=='family')familyTab='finance';if(p==='analytics'&&state.family&&familyPermissions.view_analytics===false&&!familyPermissions.manage){showToast(tr('Создатель семьи не открыл тебе аналитику.','The family owner has not enabled analytics for you.'));return;}page=p;modal=null;render();}
+function setPage(p){if(p==='family'&&page!=='family')familyTab='finance';page=p;modal=null;render();}
 function openModal(name){modal=name;if(name==='transaction'){const type=editingTx?.type||newTxType||'expense';newTxType=type;const list=(state.categories||defaultCategories()).filter(x=>x.type===type);selectedCategory=editingTx?.category||list[0]?.name||'Другое';quickCategoryIcon='art_3_0';}render();}
 function persist(){save();render();cloudSave();}
 async function cloudSave(){if(!supabase||!session)return {ok:true,localOnly:true};try{let warning=null;if(state.family?.id){const {error}=await supabase.rpc('save_finflow_household_state',{p_household_id:state.family.id,p_state:state});if(error){console.warn('Cashew family save:',error.message);return {ok:false,error:error.message};}const {error:categoryError}=await supabase.from('finflow_member_categories').upsert({household_id:state.family.id,user_id:session.user.id,categories:state.categories||[],updated_at:new Date().toISOString()},{onConflict:'household_id,user_id'});if(categoryError){warning=categoryError.message;console.warn('Cashew personal categories:',categoryError.message);}}else{const {error}=await supabase.rpc('save_finflow_user_state',{p_state:state});if(error){console.warn('Cashew cloud save:',error.message);return {ok:false,error:error.message};}}return {ok:true,warning};}catch(e){console.warn(e);return {ok:false,error:e.message||'Cloud save failed'};}}
