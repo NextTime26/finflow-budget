@@ -1199,3 +1199,27 @@ body{
   .family-guest-price-grid{grid-template-columns:1fr}
   .family-benefit-grid{grid-template-columns:1fr}
 }
+
+
+/* Family permissions, light-theme contrast, and clearer mobile navigation */
+.family-person-chip b{color:var(--text)!important}
+.family-person-chip small{color:var(--muted)!important}
+.family-person-chip .avatar{color:#08251c!important}
+.family-topbar{align-items:center}
+.family-people{align-items:stretch}
+.family-access-btn,.family-invite-mini{min-height:42px;border-radius:15px;padding:0 16px;font-size:11px;font-weight:800;letter-spacing:-.1px}
+.permission-checks{display:grid;gap:11px}
+.family-permission{border-radius:15px!important;padding:14px!important}
+.family-permission b{font-size:13px;line-height:1.35}
+.family-permission small{font-size:11px;line-height:1.5;color:var(--muted)}
+.plan-card{border-radius:24px;padding:25px;box-shadow:var(--shadow)}
+.plan-card ul{display:grid;gap:11px;padding-left:0;list-style:none}
+.plan-card li{font-size:12px;line-height:1.45;color:var(--text)}
+.promo-banner{border-radius:24px;padding:30px;background:radial-gradient(circle at 90% 15%,#9c8bff55,transparent 34%),linear-gradient(130deg,#252044,#191e31 72%);box-shadow:0 18px 48px #15132b33}
+.family-guest-benefits,.family-guest-prices{margin-top:24px}
+.family-guest-benefits h3,.family-guest-prices h3{font-size:clamp(18px,3vw,24px);letter-spacing:-.5px}
+.family-benefit-grid{gap:13px}
+.family-benefit-grid article{border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--panel);box-shadow:var(--shadow)}
+.family-guest-price-grid article{border-radius:20px;padding:19px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow)}
+.family-guest-price-grid article.featured{border-color:var(--purple);box-shadow:0 12px 32px #7869ee22}
+@media(max-width:760px){.sidebar nav{gap:2px;padding:0 4px}.nav-item{min-height:62px;padding:5px 1px 6px;gap:4px;font-size:9px;letter-spacing:-.2px}.nav-item .nav-text{display:block;font-size:9px;line-height:1.1;white-space:nowrap}.nav-icon{width:32px;height:28px;flex-basis:32px}.family-person-chip b{font-size:11px}.family-person-chip small{font-size:9px}.family-access-btn,.family-invite-mini{padding:0 12px;min-height:40px}.plan-card{padding:20px;border-radius:20px}.family-benefit-grid{grid-template-columns:1fr 1fr}}
