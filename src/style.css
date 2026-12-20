@@ -988,3 +988,141 @@ body{
 .wish-profile-copy small{font-size:10px;color:var(--muted)}
 .wish-profile-tile>strong{font-size:10px;color:var(--green);white-space:nowrap}
 @media(max-width:520px){.wish-profile-list{grid-template-columns:minmax(0,1fr)}}
+
+
+/* Family space — balanced member header and refined mobile navigation */
+.family-topbar{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:stretch;
+  gap:10px;
+  margin:4px 0 14px;
+}
+.family-people{
+  grid-column:1 / -1;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  gap:9px;
+  min-width:0;
+}
+.family-person-chip{
+  width:100%;
+  min-width:0;
+  min-height:58px;
+  box-sizing:border-box;
+  padding:9px 11px;
+  gap:9px;
+  border-radius:17px;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--panel2) 88%,#fff 12%),var(--panel2));
+  border:1px solid color-mix(in srgb,var(--line) 75%,#fff 25%);
+  box-shadow:0 5px 13px #00000018,inset 0 1px 0 #ffffff20;
+}
+.family-person-chip>span:not(.avatar){display:grid;gap:3px;min-width:0;flex:1}
+.family-person-chip b{font-size:12px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.15px}
+.family-person-chip small{font-size:9px;line-height:1.25;white-space:normal}
+.family-person-chip .avatar{width:34px;height:34px;flex:0 0 34px;border-radius:12px;font-size:13px}
+.family-person-self{cursor:pointer}
+.family-person-self>i{display:grid;place-items:center;width:25px;height:25px;flex:0 0 25px;margin:0;border-radius:9px;background:#ffffff12;color:#b9f4d8;font-size:12px}
+.family-invite-mini,.family-settings-btn{
+  min-height:43px;
+  height:43px;
+  border-radius:15px;
+  border:1px solid color-mix(in srgb,var(--green) 28%,var(--line));
+  background:linear-gradient(145deg,color-mix(in srgb,var(--panel2) 80%,var(--green) 20%),var(--panel2));
+  color:var(--text);
+  box-shadow:0 5px 12px #00000018,inset 0 1px 0 #ffffff20;
+  font-size:11px;
+  font-weight:800;
+}
+.family-invite-mini{width:100%;padding:0 15px;color:var(--green);letter-spacing:.1px}
+.family-settings-btn{
+  width:46px;
+  min-width:46px;
+  padding:0;
+  display:grid;
+  place-items:center;
+  font-size:0;
+  border-radius:15px;
+  background:linear-gradient(145deg,#226b50,#174a39);
+  color:#d5ffea;
+  border-color:#6ce4b54d;
+}
+.family-settings-btn::before{content:"•••";font-size:17px;letter-spacing:1px;line-height:1;transform:translateY(-2px)}
+.family-invite-mini:active,.family-settings-btn:active{transform:scale(.97)}
+.family-tabs{
+  gap:5px;
+  padding:6px;
+  border-radius:20px;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--panel2) 94%,#fff 6%),var(--panel2));
+}
+.family-tab{
+  min-height:58px;
+  border-radius:15px;
+  gap:4px;
+  padding:7px 3px;
+  font-size:9px;
+  letter-spacing:-.15px;
+}
+.family-tab>span{
+  display:grid;
+  place-items:center;
+  width:29px;
+  height:27px;
+  border-radius:10px;
+  font-size:17px;
+  background:color-mix(in srgb,var(--panel) 76%,transparent);
+  border:1px solid color-mix(in srgb,var(--line) 70%,transparent);
+}
+.family-tab.active>span{
+  background:linear-gradient(145deg,color-mix(in srgb,var(--green) 30%,var(--panel)),var(--panel));
+  border-color:color-mix(in srgb,var(--green) 45%,var(--line));
+}
+.family-tab b{font-size:9px;line-height:1.15;font-weight:750;text-align:center}
+.family-accounts-shortcut{border-radius:24px;padding:18px}
+.family-account-mini{min-height:48px;gap:9px}
+.family-account-mini .text-btn{font-size:11px;font-weight:750;padding:7px 9px;border-radius:11px}
+@media(max-width:520px){
+ .family-topbar{gap:8px;margin-bottom:12px}
+ .family-people{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .family-person-chip{min-height:61px;padding:8px 8px;gap:7px;border-radius:15px}
+ .family-person-chip .avatar{width:30px;height:30px;flex-basis:30px;border-radius:11px}
+ .family-person-chip b{font-size:10px}
+ .family-person-chip small{font-size:8px}
+ .family-person-self>i{width:21px;height:21px;flex-basis:21px}
+ .family-invite-mini{height:42px;min-height:42px;border-radius:14px;font-size:11px}
+ .family-settings-btn{width:44px;min-width:44px;height:42px;min-height:42px;border-radius:14px}
+ .family-tabs{gap:3px;padding:5px;border-radius:18px;margin-bottom:14px}
+ .family-tab{min-height:60px;padding:6px 2px;border-radius:13px}
+ .family-tab>span{width:30px;height:28px;border-radius:10px}
+ .family-tab b{font-size:8px;letter-spacing:-.2px}
+ .family-accounts-shortcut{padding:15px;border-radius:21px}
+ .family-account-mini{gap:7px;font-size:11px}
+ .family-account-mini b{font-size:11px}
+ .family-account-mini strong{font-size:11px;white-space:nowrap}
+ .family-account-mini .text-btn{font-size:10px;padding:6px 7px}
+}
+
+/* Softer, more consistent bottom navigation */
+@media(max-width:760px){
+ .sidebar nav{align-items:stretch;gap:5px;padding:0 8px}
+ .nav-item{
+   min-height:62px;
+   padding:5px 3px 6px;
+   gap:4px;
+   border-radius:17px;
+   display:flex;
+   flex-direction:column;
+   align-items:center;
+   justify-content:center;
+ }
+ .nav-icon{
+   width:40px;height:36px;flex:0 0 36px;
+   border-radius:14px;
+   background:linear-gradient(145deg,color-mix(in srgb,var(--panel2) 90%,#fff 10%),var(--panel2));
+ }
+ .nav-icon svg{width:21px;height:21px}
+ .nav-item>span:not(.nav-icon){font-size:9px;line-height:1.1;font-weight:750;letter-spacing:.05px}
+ .nav-item.active{border-radius:17px}
+ .nav-item.active .nav-icon{border-radius:14px}
+}
