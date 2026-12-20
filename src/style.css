@@ -1128,3 +1128,74 @@ body{
  .nav-item.active{border-radius:17px}
  .nav-item.active .nav-icon{border-radius:14px}
 }
+
+
+/* Cashew family: readable light theme, explicit mobile labels and premium guest offer */
+.family-topbar .family-person-chip b{color:var(--text)!important}
+.family-topbar .family-person-chip small{color:var(--muted)!important}
+.family-topbar .family-person-self>i{background:color-mix(in srgb,var(--green) 14%,var(--panel));color:var(--green)}
+@media(max-width:760px){
+  .sidebar nav .nav-item .nav-text{
+    display:block!important;
+    max-width:100%;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    color:currentColor;
+    font-size:9px;
+    line-height:1.15;
+    font-weight:750;
+    letter-spacing:-.12px;
+  }
+  .sidebar nav .nav-item{gap:4px;min-height:61px}
+}
+.family-guest-hero{
+  position:relative;overflow:hidden;
+  max-width:none;margin:0 0 16px;padding:clamp(20px,4vw,34px);
+  border-radius:26px;
+  background:radial-gradient(circle at 90% 5%,#5ad6a72b,transparent 34%),linear-gradient(135deg,#1d2938,#202c40 55%,#29234b);
+  border:1px solid #ffffff1b;color:#f5fbff;
+  box-shadow:0 18px 40px #07132320,inset 0 1px 0 #ffffff20;
+}
+.family-guest-hero h3{max-width:620px;font:800 clamp(23px,4vw,34px)/1.12 Manrope;color:#fff;margin:12px 0}
+.family-guest-hero>p{max-width:620px;color:#c6d3df;font-size:13px;line-height:1.65}
+.family-guest-kicker{font:800 9px Manrope;letter-spacing:1.8px;color:#9be9c8}
+.family-guest-hero .family-features{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.family-guest-hero .family-features span{padding:9px 12px;border:1px solid #ffffff24;border-radius:13px;background:#ffffff0d;color:#e8f7f0;font-size:11px;font-weight:700}
+.family-guest-hero .btn{min-height:46px;border-radius:14px;padding:0 20px}
+.family-guest-benefits,.family-guest-prices,.plan-benefits{margin:18px 0 22px}
+.family-guest-benefits h3,.family-guest-prices h3{font:800 19px/1.25 Manrope;letter-spacing:-.35px;margin:7px 0}
+.family-benefit-grid,.plan-benefit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.family-benefit-grid article,.plan-benefit-grid>div{
+  min-width:0;padding:16px;border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(145deg,var(--panel),var(--panel2));
+  box-shadow:0 7px 18px #091a1208;
+}
+.family-benefit-grid article>span{display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:color-mix(in srgb,var(--green) 13%,var(--panel));color:var(--green);font-size:18px;margin-bottom:10px}
+.family-benefit-grid b,.plan-benefit-grid b{display:block;color:var(--text);font:800 12px Manrope}
+.family-benefit-grid p{margin:6px 0 0;color:var(--muted);font-size:10px;line-height:1.55}
+.family-guest-prices{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.9fr);gap:18px;align-items:center;padding:18px;border:1px solid var(--line);border-radius:22px;background:var(--panel)}
+.family-guest-prices>div:first-child p{font-size:11px;color:var(--muted);line-height:1.55}
+.family-guest-price-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.family-guest-price-grid article{display:grid;gap:8px;padding:14px;border:1px solid var(--line);border-radius:17px;background:var(--panel2)}
+.family-guest-price-grid article.featured{border-color:color-mix(in srgb,var(--green) 55%,var(--line));background:linear-gradient(145deg,color-mix(in srgb,var(--green) 10%,var(--panel)),var(--panel2))}
+.family-guest-price-grid small{font:800 8px Manrope;letter-spacing:1px;color:var(--green)}
+.family-guest-price-grid b{font:800 20px Manrope;color:var(--text);white-space:nowrap}
+.family-guest-price-grid b i{font:600 9px Manrope;color:var(--muted);font-style:normal}
+.family-guest-price-grid span{font-size:9px;color:var(--muted)}
+.family-guest-price-grid .btn{padding:9px 6px;font-size:9px;min-height:34px}
+.plan-benefits{padding:18px;border:1px solid var(--line);border-radius:22px;background:var(--panel)}
+.plan-benefit-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.plan-benefit-grid>div{padding:13px;border-radius:15px}
+.plan-benefit-grid small{display:block;margin-top:6px;color:var(--muted);font-size:9px;line-height:1.5}
+@media(max-width:760px){
+  .family-benefit-grid{gap:8px}
+  .family-benefit-grid article{padding:13px;border-radius:15px}
+  .family-guest-prices{grid-template-columns:1fr;padding:15px;border-radius:19px}
+  .family-guest-price-grid{grid-template-columns:1fr 1fr}
+  .plan-benefit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:390px){
+  .family-guest-price-grid{grid-template-columns:1fr}
+  .family-benefit-grid{grid-template-columns:1fr}
+}
