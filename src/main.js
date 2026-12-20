@@ -646,38 +646,50 @@ async function boot(){
  if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
  if(!supabase){authReady=true;render();return;}
  render();
+ let authEventVersion=0;
+ supabase.auth.onAuthStateChange((event,next)=>{
+  if(event==='INITIAL_SESSION')return;
+  authEventVersion++;
+  const previousUserId=session?.user?.id||null;
+  session=next;
+  if(event==='PASSWORD_RECOVERY')modal='reset';
+  authReady=true;
+  render();
+  if(event==='SIGNED_OUT'){
+   familyMembers=[];familyTasks=[];familyGoals=[];familyGoalParticipants=[];familyContributions=[];familyWishes=[];familyAccounts=[];
+   familyPermissions={view:true,add:true,edit:true,manage:false};
+   state=defaults();save();render();
+   return;
+  }
+  if(next&&(event==='SIGNED_IN'||previousUserId!==next.user.id)){
+   Promise.resolve().then(async()=>{
+    await acceptInviteFromUrl();
+    await cloudLoad();
+    state.profile.email=next.user.email||'';
+    render();
+   });
+  }
+ });
+ const versionBeforeSessionRead=authEventVersion;
  const {data,error}=await supabase.auth.getSession();
  if(error)console.warn('Cashew session restore:',error.message);
- session=data?.session||null;
- authReady=true;
- render();
- if(session){
-  await acceptInviteFromUrl();
-  await cloudLoad();
-  state.profile.email=session.user.email||'';
-  state.profile.name=state.profile.name==='Cashew'?session.user.email?.split('@')[0]||'Cashew':state.profile.name;
- }else{
-  familyMembers=[];familyTasks=[];familyPermissions={view:true,add:true,edit:true,manage:false};
-  // Never render a previous authenticated user's cached financial data in a signed-out session.
-  if(localStorage.getItem(USER_KEY)||state.family||state.profile?.email){state=defaults();save();}
+ if(versionBeforeSessionRead===authEventVersion){
+  session=data?.session||null;
+  authReady=true;
+  render();
+  if(session){
+   await acceptInviteFromUrl();
+   await cloudLoad();
+   state.profile.email=session.user.email||'';
+   state.profile.name=state.profile.name==='Cashew'?session.user.email?.split('@')[0]||'Cashew':state.profile.name;
+  }else{
+   familyMembers=[];familyTasks=[];familyGoals=[];familyGoalParticipants=[];familyContributions=[];familyWishes=[];familyAccounts=[];
+   familyPermissions={view:true,add:true,edit:true,manage:false};
+   if(localStorage.getItem(USER_KEY)||state.family||state.profile?.email){state=defaults();save();}
+  }
  }
  authReady=true;
  if(!session&&localStorage.getItem('finflow-pending-invite'))openModal('auth');
  else render();
- supabase.auth.onAuthStateChange(async(event,next)=>{
-  session=next;
-  if(event==='PASSWORD_RECOVERY'){modal='reset';}
-  if(next){
-   await acceptInviteFromUrl();
-   await cloudLoad();
-   state.profile.email=next.user.email||'';
-  }else if(event==='SIGNED_OUT'){
-   familyMembers=[];familyTasks=[];
-   familyPermissions={view:true,add:true,edit:true,manage:false};
-   state=defaults();save();
-  }
-  authReady=true;
-  render();
- });
 }
 boot();
