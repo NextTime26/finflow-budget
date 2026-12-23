@@ -1482,3 +1482,126 @@ button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 }
 @media(max-width:380px){.sidebar nav .nav-item .nav-text{font-size:8px!important}.glass-donut-wrap{gap:10px}.glass-donut{width:115px;height:115px;flex-basis:115px}.glass-donut>div{width:82px;height:82px}.stat-card strong{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+
+/* CASHEW — approved mockup layout, layered glass surfaces */
+:root{--glass-surface:linear-gradient(145deg,#9acbd125,#ffffff03 43%,#a5a9e516),linear-gradient(128deg,#1d353e,#182a35);--glass-edge:#d6f5ff38}
+:root[data-theme="light"]{--glass-surface:linear-gradient(145deg,#ffffffed,#ffffff6b 65%,#c4dde333),#f1f7f8;--glass-edge:#ffffffce}
+.glass-top-icon{width:44px;height:44px;border-radius:15px;position:relative;background:var(--glass-control);border:1px solid var(--glass-edge);box-shadow:var(--glass-deep);color:var(--text);flex:0 0 44px}
+.glass-top-icon svg{width:24px;height:24px}
+.glass-bell i{position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;border-radius:50px;background:#80e4bb;color:#103a31;border:1px solid #d5fff0;font:800 9px/15px Manrope;text-align:center;padding:0 3px;font-style:normal}
+.glass-hero-v2,.glass-family-total{position:relative;isolation:isolate;overflow:hidden;padding:22px;border-radius:29px;margin:0 0 15px;background:radial-gradient(ellipse at 92% 10%,#64dbb66b,transparent 58%),radial-gradient(ellipse at 96% 102%,#a39ce45c,transparent 45%),linear-gradient(125deg,#2c5958,#1b3d45 57%,#2d405b);border:1px solid #c5f6e96b;box-shadow:0 13px 35px #06141c50,inset 0 1px 2px #eaffff99,inset 0 -2px 6px #b6d6f134}
+.glass-hero-v2:before,.glass-family-total:before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:auto -12% -70% 8%;height:190%;border-radius:50%;border:1px solid #c4fce85e;transform:rotate(-25deg);background:linear-gradient(150deg,#9ff4d12c,transparent 48%)}
+:root[data-theme="light"] .glass-hero-v2,:root[data-theme="light"] .glass-family-total{background:radial-gradient(ellipse at 92% 7%,#c3f6db,transparent 55%),radial-gradient(ellipse at 100% 100%,#c6c7f1a8,transparent 65%),linear-gradient(130deg,#d9f1ea,#b7d9de 60%,#c6d6eb);border-color:#fff9}
+.glass-balance-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:110px;margin-bottom:12px}
+.glass-balance-copy{min-width:0;flex:1}
+.glass-balance-copy .hero-label-row{font-size:15px;font-weight:650;color:var(--text);gap:8px}
+.glass-balance-top h2{font:800 clamp(29px,5vw,47px)/1.12 Manrope;margin:8px 0 6px;letter-spacing:-1.6px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.glass-balance-top small{font-size:12px;color:var(--muted)}
+.glass-hero-bars{display:flex;align-items:flex-end;justify-content:center;gap:7px;flex:0 0 112px;height:104px;transform:skewY(-7deg);filter:drop-shadow(0 10px 12px #051e2640)}
+.glass-hero-bars i{display:block;width:24px;border-radius:8px;background:linear-gradient(90deg,#d1ffea92,#82e5bd45 19%,#54cfa9a6 56%,#baffdf92);border:1px solid #c5ffeb8f;box-shadow:inset 1px 1px 2px #effffcc9,inset -2px -1px 4px #a5ffe87a,0 1px 8px #85ffbf4a;transform-origin:bottom}
+.glass-hero-bars i:nth-child(1){height:32%;animation-delay:.06s}.glass-hero-bars i:nth-child(2){height:55%;animation-delay:.12s}.glass-hero-bars i:nth-child(3){height:77%;animation-delay:.18s}.glass-hero-bars i:nth-child(4){height:100%;animation-delay:.24s}
+.glass-hero-bars i{animation:glass-bar-in .45s ease-out both}
+@keyframes glass-bar-in{from{transform:scaleY(.15);opacity:.2}to{transform:scaleY(1);opacity:1}}
+.glass-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.glass-metric{display:flex;align-items:center;gap:10px;padding:13px;border-radius:19px;border:1px solid #e8fff34f;min-width:0;box-shadow:inset 0 1px 1px #ffffff38,0 5px 15px #091a2427;background:linear-gradient(140deg,#a4e7c84a,#3a9d8540 65%,#e0ffef20)}
+.glass-metric.expense{background:linear-gradient(140deg,#e1a3b54a,#985e7942 65%,#edd5ff23);border-color:#f8bfca57}
+.glass-arrow{display:grid;place-items:center;flex:0 0 37px;height:37px;width:37px;border-radius:50%;background:#c9ffe929;color:var(--green);box-shadow:inset 0 1px 0 #ffffff35}
+.glass-metric.expense .glass-arrow{background:#ffcad32c;color:var(--red)}
+.glass-arrow svg{width:25px;height:25px;stroke-width:3}
+.glass-metric>div{min-width:0;flex:1}.glass-metric small{display:block;font-size:12px;color:var(--text);margin-bottom:4px}.glass-metric b{font:800 clamp(14px,3vw,24px)/1.2 Manrope;letter-spacing:-.4px;overflow-wrap:anywhere}
+.glass-quick-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:0 0 22px}
+.glass-quick-actions .btn{min-height:62px;border-radius:21px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;padding:10px 7px;background:linear-gradient(145deg,#68d2a34a,#214d4b80),var(--glass-surface);color:var(--text);border-color:#c3ffe270;box-shadow:inset 0 1px 1px #d5fff464,0 7px 20px #06141c2b}
+.glass-quick-actions .glass-add-expense{background:linear-gradient(145deg,#d1a2b742,#624d7552),var(--glass-surface);border-color:#e8c3d95a}
+.glass-quick-actions svg{width:22px;height:22px;color:var(--green);flex:none}.glass-quick-actions .glass-add-expense svg{color:var(--red)}
+.glass-home-accounts{margin:0 0 21px}.glass-home-accounts .panel-head{align-items:center;margin-bottom:12px}.glass-home-accounts h3{font:800 20px Manrope;margin:0}.glass-home-accounts .account-head-actions{display:flex;gap:8px;align-items:center}
+.glass-account-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.glass-account-tile{min-width:0;min-height:121px;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:12px;border-radius:20px;border:1px solid #dcfff15c;color:var(--text);box-shadow:inset 0 1px 1px #ffffff55,0 7px 19px #06141c2d;background:radial-gradient(ellipse at 5% 3%,#93e3bd6b,transparent 70%),var(--glass-surface);position:relative;overflow:hidden}
+.glass-account-tile:before{position:absolute;content:"";inset:auto -25% -90% 15%;height:155%;border-radius:50%;border:1px solid #ffffff36;transform:rotate(-25deg);pointer-events:none}
+.glass-account-tile.tone-1{background:radial-gradient(ellipse at 5% 3%,#a5b6ed7d,transparent 75%),var(--glass-surface)}.glass-account-tile.tone-2{background:radial-gradient(ellipse at 5% 3%,#b4d8c771,transparent 75%),radial-gradient(ellipse at 95% 100%,#a2a4e846,transparent 60%),var(--glass-surface)}
+.glass-account-symbol{width:37px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#d8fff1a6,#58bca68c);color:#eafff8;filter:drop-shadow(0 5px 4px #0618234a);box-shadow:inset 0 1px 1px #ffffffaf,inset 0 -2px 2px #0e6b5650;border:1px solid #d4ffef8a;margin-bottom:5px}
+.glass-account-symbol svg{width:26px;height:26px;stroke-width:1.6}
+.tone-1 .glass-account-symbol{background:linear-gradient(145deg,#e2e8ffb0,#829cda8c);border-color:#e1e9ff99}
+.glass-account-name{font-size:12px;font-weight:750;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.glass-account-tile strong{font:800 clamp(11px,2.4vw,18px)/1.15 Manrope;overflow-wrap:anywhere;letter-spacing:-.25px}
+.glass-account-add{align-items:center;justify-content:center;background:var(--glass-surface);border:1px dashed var(--glass-edge);color:var(--muted);gap:6px}
+.glass-account-add>span{font-size:27px;color:var(--green)}
+.glass-all-accounts{display:block;margin:7px 0 0 auto}
+.glass-pin-choice{display:flex;align-items:center;gap:12px;border:1px solid var(--glass-edge);border-radius:15px;background:var(--glass-control);padding:11px;margin:7px 0}
+.glass-pin-choice>span:nth-child(2){display:grid;gap:4px;flex:1;min-width:0}
+.glass-pin-choice small{font-size:11px;color:var(--muted)}
+.glass-pin-choice input{width:20px;min-height:20px;height:20px;accent-color:#58bd97;flex:0 0 20px}
+.glass-pin-icon,.glass-notice-icon,.glass-insight-icon{display:grid;place-items:center;width:37px;height:37px;flex:0 0 37px;border-radius:12px;color:var(--green);background:linear-gradient(145deg,#a1e4c538,#68c6ab13),var(--glass-control);border:1px solid var(--glass-edge);box-shadow:var(--glass-deep)}
+.glass-pin-icon svg,.glass-notice-icon svg,.glass-insight-icon svg{width:22px;height:22px}
+.glass-notice-list{display:grid;gap:8px;margin:14px 0}
+.glass-notice,.glass-insight,.glass-role-row{display:flex;align-items:center;gap:11px;border:1px solid var(--glass-edge);border-radius:17px;background:var(--glass-control);padding:12px}
+.glass-notice>div,.glass-insight>div,.glass-role-row>div{flex:1;min-width:0;display:grid;gap:4px}
+.glass-notice small,.glass-insight small,.glass-role-row small{color:var(--muted);font-size:11px;line-height:1.4;overflow-wrap:anywhere}
+.glass-notice strong,.glass-insight strong{font:750 13px Manrope;text-align:right;overflow-wrap:anywhere;max-width:35%}
+.glass-insight{margin:8px 0}
+.glass-insight.better{background:linear-gradient(145deg,#6bd3a325,transparent),var(--glass-surface)}
+.glass-insight.higher{background:linear-gradient(145deg,#e7a5b62a,transparent),var(--glass-surface)}
+.glass-insight.better strong{color:var(--green)}.glass-insight.higher strong,.glass-insight.higher .glass-insight-icon{color:var(--red)}
+.glass-period-presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:5px;border:1px solid var(--glass-edge);background:var(--glass-control);border-radius:16px}
+.glass-period-presets button,.glass-calendar-head button,.glass-goal-tabs button{min-height:37px;padding:7px 5px;border-radius:12px;background:var(--glass-surface);border:1px solid var(--glass-edge);color:var(--text);font-size:11px;font-weight:750}
+.glass-calendar-range .date-range-controls{background:none;border:0;box-shadow:none;padding:0!important;margin:13px 0;gap:12px!important}
+.glass-calendar-range .date-range-controls label{background:var(--glass-control);border:1px solid var(--glass-edge);border-radius:16px;padding:10px;display:grid;gap:5px;min-width:0}
+.glass-calendar-range .date-range-controls input{border:0!important;background:transparent!important;box-shadow:none!important;padding:0 2px!important;min-height:34px!important;color:var(--text)}
+.glass-calendar{max-width:510px;margin:auto;padding:14px;border:1px solid var(--glass-edge);border-radius:21px;background:var(--glass-surface)}
+.glass-calendar-head{display:grid;grid-template-columns:38px 1fr 38px;align-items:center;text-align:center;gap:12px}
+.glass-calendar-head b{font:800 14px Manrope;text-transform:capitalize}.glass-calendar-head button{font-size:22px;padding:0;line-height:1}
+.glass-calendar p{font-size:11px;color:var(--muted);text-align:center;margin:10px 0}
+.glass-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.glass-calendar-grid>small{font-size:10px;color:var(--muted);padding:6px 0}
+.glass-calendar-grid>button{aspect-ratio:1;min-height:32px;max-height:47px;border:1px solid transparent;border-radius:11px;color:var(--text);background:transparent;font-size:13px;font-weight:650}
+.glass-calendar-grid>button.in-range{background:#64cfa32b;border-radius:7px}
+.glass-calendar-grid>button.chosen{background:var(--glass-accent);color:#123c32;border:1px solid #d7ffee80;box-shadow:var(--glass-deep);border-radius:11px;font-weight:800}
+.glass-goal-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:17px}
+.glass-goal-tabs button{min-height:49px;font-size:14px;border-radius:20px}
+.glass-goal-tabs .active{background:var(--glass-accent);color:#10372e;border:1px solid #c4f4dd8a;box-shadow:var(--glass-deep)}
+.glass-savings-view .page-head>div{display:none}.glass-savings-view .page-head{justify-content:flex-end;margin-bottom:14px}
+.glass-savings-view .goal-card{min-height:128px;padding:17px;background:radial-gradient(ellipse at 99% 0%,#83e3c04b,transparent 65%),var(--glass-surface);border-color:#c1eedd4a}
+.glass-savings-view .goal-card:nth-child(even){background:radial-gradient(ellipse at 99% 0%,#b6b0f24b,transparent 65%),var(--glass-surface)}
+.glass-savings-view .goals-grid{grid-template-columns:1fr}
+.glass-savings-view .goal-card .progress{height:13px;margin:14px 0 8px}
+.glass-wish-heading{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:0 0 12px}
+.glass-wish-heading h3{margin:0;font:800 17px Manrope}
+.glass-wish-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.glass-wish-tile{display:flex;flex-direction:column;min-width:0;gap:8px;overflow:hidden;background:radial-gradient(ellipse at 95% 0%,#9fb5e43a,transparent 58%),var(--glass-surface)}
+.glass-wish-tile>img,.glass-wish-tile>.family-wish-placeholder{width:100%;height:auto;aspect-ratio:4/3;min-height:90px;object-fit:cover;border-radius:14px}
+.glass-wish-tile .family-wish-copy{display:grid;gap:6px;min-width:0}
+.glass-wish-tile .family-wish-copy>b{font:800 14px Manrope;overflow-wrap:anywhere}
+.glass-wish-tile .family-wish-copy>strong{font:800 16px Manrope}
+.glass-family-total[hidden],.glass-roles[hidden]{display:none!important}
+.glass-family-emblem{display:grid;place-items:center;border-radius:24px;width:76px;height:76px;flex:0 0 76px;background:linear-gradient(145deg,#c7f8e077,#58bba86c);color:var(--text);border:1px solid #c8ffe8a0;box-shadow:inset 0 2px 1px #f7fff5a0,0 7px 15px #0618203a;transform:rotate(-5deg)}
+.glass-family-emblem svg{width:44px;height:44px}
+.glass-family-account-list{display:grid;gap:6px;margin-top:12px}
+.glass-family-account-list>div{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid #ffffff2a;border-radius:12px;background:#ffffff0b}
+.glass-family-account-list>div span{font-size:12px;flex:1;min-width:0;overflow-wrap:anywhere}
+.glass-family-account-list>div small{font-size:10px;color:var(--muted);max-width:30%;overflow-wrap:anywhere}
+.glass-family-account-list>div b{font:750 12px Manrope}
+.glass-role-row{margin:7px 0}.glass-role-row .avatar{width:42px;height:42px;flex:0 0 42px}.glass-role-row .btn{min-height:35px}
+.family-tab svg{width:24px;height:24px}
+.glass-page-settings .setting-row{padding:14px 10px;margin:5px 0;border:1px solid var(--glass-edge);border-radius:15px;background:var(--glass-control)}
+.glass-page-settings .setting-row b{font-size:13px}.glass-page-settings .setting-row small{font-size:11px;line-height:1.4}
+.glass-page-settings .settings-grid>.panel>h3{font:800 17px Manrope;margin:0 0 12px}
+@media(max-width:760px){
+ .glass-top-icon{width:39px;height:39px;flex-basis:39px;border-radius:14px}.glass-top-icon svg{width:22px;height:22px}.top-actions{gap:7px}
+ .glass-hero-v2,.glass-family-total{padding:15px;border-radius:25px}.glass-balance-top{min-height:102px;gap:7px}
+ .glass-balance-top h2{font-size:clamp(26px,7vw,39px);letter-spacing:-1px}.glass-hero-bars{height:88px;flex-basis:88px;gap:5px}.glass-hero-bars i{width:18px;border-radius:6px}
+ .glass-metrics{gap:7px}.glass-metric{padding:9px 7px;gap:6px;border-radius:16px}.glass-arrow{width:30px;height:30px;flex-basis:30px}.glass-arrow svg{width:21px;height:21px}.glass-metric small{font-size:11px}.glass-metric b{font-size:clamp(12px,3.8vw,18px)}
+ .glass-quick-actions{gap:8px}.glass-quick-actions .btn{min-height:56px;font-size:12px;border-radius:18px}
+ .glass-account-tiles{gap:7px}.glass-account-tile{min-height:112px;padding:10px 8px;border-radius:17px}.glass-account-symbol{width:32px;height:31px}.glass-account-symbol svg{width:23px;height:23px}.glass-account-name{font-size:11px}.glass-account-tile strong{font-size:clamp(11px,3.5vw,16px)}
+ .glass-home-accounts h3{font-size:17px}.glass-home-accounts .account-head-actions{gap:2px}.glass-home-accounts .text-btn{font-size:10px}
+ .sidebar{left:6px!important;right:6px!important;inset-inline:6px!important;border-radius:24px 24px 0 0!important}
+ .sidebar nav .nav-item{gap:4px!important;min-height:64px!important;height:64px!important}
+ .sidebar nav .nav-item.active{background:linear-gradient(145deg,#b3fbe854,#52bd9d29 60%,#96e9c531)!important;box-shadow:inset 0 1px 1px #e1ffed68,0 5px 11px #062e282e!important}
+ .sidebar nav .nav-item .nav-icon svg{width:24px;height:24px}
+ .glass-calendar{padding:10px}.glass-calendar-grid{gap:3px}.glass-calendar-range .date-range-controls label{padding:8px}
+ .glass-family-emblem{width:54px;height:54px;flex-basis:54px;border-radius:18px}.glass-family-emblem svg{width:34px;height:34px}
+ .glass-family-total .glass-balance-top small{font-size:10px}
+ .glass-page-settings .setting-row{padding:11px 8px}
+ .glass-page-home ~ .mobile-add{display:none}
+}
+@media(max-width:360px){.glass-balance-top h2{font-size:24px}.glass-hero-bars{flex-basis:68px;height:73px}.glass-hero-bars i{width:14px}.glass-arrow{width:24px;height:24px;flex-basis:24px}.glass-arrow svg{width:17px;height:17px}.glass-metric b{font-size:12px}.glass-account-tile strong{font-size:11px}.glass-wish-grid{gap:7px}}
+@media(prefers-reduced-motion:reduce){.glass-hero-bars i{animation:none}}
