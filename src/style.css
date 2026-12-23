@@ -1605,3 +1605,86 @@ button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 }
 @media(max-width:360px){.glass-balance-top h2{font-size:24px}.glass-hero-bars{flex-basis:68px;height:73px}.glass-hero-bars i{width:14px}.glass-arrow{width:24px;height:24px;flex-basis:24px}.glass-arrow svg{width:17px;height:17px}.glass-metric b{font-size:12px}.glass-account-tile strong{font-size:11px}.glass-wish-grid{gap:7px}}
 @media(prefers-reduced-motion:reduce){.glass-hero-bars i{animation:none}}
+
+
+/* CASHEW v3 — contrast, contextual actions and wishlist studio */
+:root[data-theme="light"]{
+ color-scheme:light;--bg:#eaf1f3;--sidebar:#f1f6f7;--panel:#fff;--panel2:#e8f0f3;--text:#172e38;--muted:#465e69;
+ --green:#126c50;--purple:#345f9e;--purple2:#345f9e;--red:#9d2d46;--gold:#765316;--line:#a4bac4;
+ --glass-edge:#b4cbd0;--glass-control:linear-gradient(145deg,#fff,#e5eef1);--glass-surface:linear-gradient(145deg,#fff,#f3f8fa 66%,#e9f1f4);--shadow:0 9px 23px #34596516,inset 0 1px 0 #fff;
+}
+:root[data-theme="light"] body{background:radial-gradient(ellipse at 100% 0%,#a8d6cb4d,transparent 55%),var(--bg)}
+:root[data-theme="light"] :is(.content,.panel,.stat-card,.goal-card,.plan-card,.family-wish-card,.glass-home-accounts,.glass-account-tile,.glass-family-total,.glass-hero-v2,.glass-metric,.glass-calendar,.glass-role-row,.glass-notice,.glass-insight,.settings-grid,.modal,.topbar,.sidebar){color:var(--text)}
+:root[data-theme="light"] :is(.panel,.stat-card,.goal-card,.plan-card,.family-wish-card,.glass-account-tile,.glass-family-total,.glass-hero-v2,.glass-metric,.glass-calendar,.glass-role-row,.glass-notice,.glass-insight,.settings-grid,.modal,.family-person-chip) :is(h1,h2,h3,h4,b,strong,label,.hero-label-row,.stat-top,.category-line,.family-wish-copy){color:var(--text)}
+:root[data-theme="light"] :is(.panel,.stat-card,.goal-card,.plan-card,.family-wish-card,.glass-account-tile,.glass-family-total,.glass-hero-v2,.glass-metric,.glass-calendar,.glass-role-row,.glass-notice,.glass-insight,.settings-grid,.modal) :is(p,small,.muted,.panel-head p,.field-caption){color:var(--muted)}
+:root[data-theme="light"] :is(.glass-hero-v2,.glass-family-total,.glass-metric) h2,:root[data-theme="light"] .glass-metric b{color:#17333b}
+:root[data-theme="light"] .glass-metric.income .glass-arrow,:root[data-theme="light"] .positive,:root[data-theme="light"] .glass-insight.better strong,:root[data-theme="light"] .stat-symbol.green{color:#086247!important}
+:root[data-theme="light"] .glass-metric.expense .glass-arrow,:root[data-theme="light"] .negative,:root[data-theme="light"] .glass-insight.higher strong,:root[data-theme="light"] .stat-symbol.red{color:#a12640!important}
+:root[data-theme="light"] :is(.text-btn,.glass-all-accounts,.wish-link){color:#345f9e!important}
+:root[data-theme="light"] :is(.btn.primary,.glass-goal-tabs .active,.glass-calendar-grid button.chosen){color:#12382c!important}
+:root[data-theme="light"] :is(.btn.secondary,.glass-top-icon,.settings-gear,.glass-quick-actions .btn,.family-access-btn,.family-invite-mini,.glass-calendar-grid button,.glass-period-presets button,.glass-calendar-head button,.glass-goal-tabs button:not(.active),.segmented button,.family-tab){color:#18323c}
+:root[data-theme="light"] :is(.glass-add-income svg,.glass-account-symbol svg,.glass-pin-icon,.glass-notice-icon,.glass-insight-icon){color:#15594a}
+:root[data-theme="light"] .glass-add-expense svg{color:#9d2d46}
+:root[data-theme="light"] .sidebar nav .nav-item{color:#465e69!important}
+:root[data-theme="light"] .sidebar nav .nav-item.active,:root[data-theme="light"] .family-tab.active{color:#12634a!important}
+:root[data-theme="light"] :is(input,select,textarea){color:#172e38!important;background-color:#f6fafb;caret-color:#172e38}
+:root[data-theme="light"] :is(input,textarea)::placeholder{color:#667c86;opacity:1}
+:root[data-theme="light"] :is(.promo-banner,.family-guest-hero,.debt-hero) :is(h2,h3,p,small,span){color:#253f48}
+:root[data-theme="light"] .eyebrow{color:#126c50}
+:root[data-theme="light"] .glass-donut>div b{color:#172e38}
+:root[data-theme="light"] .glass-donut>div small{color:#465e69}
+:root[data-theme="light"] .glass-trend-income{stroke:#166f55}
+:root[data-theme="light"] .glass-trend-expense{stroke:#685099}
+.glass-selected-range{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;padding:12px 14px;border:1px solid var(--glass-edge);border-radius:15px;background:var(--glass-control)}
+.glass-selected-range span{color:var(--muted);font-size:12px}
+.glass-selected-range b{color:var(--text);font:750 13px Manrope}
+.glass-theme-toggle svg{width:22px;height:22px}
+.wish-editor{display:grid;gap:16px}
+.wish-photo-picker{position:relative;display:flex!important;flex-direction:column;align-items:stretch;gap:0!important;overflow:hidden;cursor:pointer;border:1px solid var(--glass-edge);border-radius:22px;background:var(--glass-surface);box-shadow:var(--shadow);padding:0!important}
+.wish-photo-preview{display:grid;place-items:center;width:100%;aspect-ratio:16/9;max-height:220px;background:radial-gradient(ellipse at 25% 20%,#80dabb65,transparent 60%),radial-gradient(ellipse at 90% 95%,#b2a5e87a,transparent 65%),var(--glass-control);overflow:hidden}
+.wish-photo-preview>span{font-size:62px;font-weight:800;color:var(--green);filter:drop-shadow(0 5px 10px #0e4b4029)}
+.wish-photo-preview img{display:block;width:100%;height:100%;object-fit:cover}
+.wish-upload-copy{display:grid;gap:4px;text-align:center;padding:12px 10px}
+.wish-upload-copy b{font:800 14px Manrope;color:var(--text)}
+.wish-upload-copy small{font-size:11px;color:var(--muted)}
+.wish-photo-picker input[type="file"]{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.wish-form-fields{display:grid;gap:12px}
+.wish-form-fields label{display:grid;gap:7px;font-size:12px;font-weight:750;color:var(--text)}
+.wish-form-fields :is(input,textarea){width:100%;min-height:47px;padding:12px;font-size:14px;border-radius:15px;resize:vertical}
+.wish-share-toggle{padding:14px;border-radius:17px}
+.wish-save{min-height:49px;font-size:14px}
+.glass-wish-grid,.family-wish-grid:has(.glass-wish-tile){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.family-wish-card.glass-wish-tile{display:flex;flex-direction:column;align-items:stretch;padding:0;gap:0;overflow:hidden;border-radius:23px;box-shadow:var(--shadow);background:var(--glass-surface);border:1px solid var(--glass-edge)}
+.wish-cover{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--glass-control)}
+.wish-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.wish-cover-placeholder{display:grid;place-items:center;width:100%;height:100%;background:radial-gradient(ellipse at 15% 15%,#96ddc275,transparent 65%),radial-gradient(ellipse at 90% 100%,#b5a9ef65,transparent 65%),var(--glass-control)}
+.wish-cover-placeholder span{font:800 48px Manrope;color:var(--green);filter:drop-shadow(0 5px 6px #153e402a)}
+.wish-status{position:absolute;top:8px;left:8px;max-width:calc(100% - 16px);padding:5px 8px;background:#203b43de;color:#f5fff9;border:1px solid #ffffff40;border-radius:100px;font-size:10px;line-height:1.2;font-weight:750;backdrop-filter:blur(10px)}
+.wish-status.done{background:#1b785b;color:#fff}
+.glass-wish-tile .family-wish-copy{padding:12px;display:flex;flex-direction:column;gap:7px;flex:1}
+.glass-wish-tile .family-wish-copy>b{font:800 15px/1.3 Manrope;color:var(--text)}
+.glass-wish-tile .family-wish-copy>strong{font:800 19px/1.15 Manrope;color:var(--text);letter-spacing:-.4px}
+.glass-wish-tile .family-wish-copy>p{font-size:12px;line-height:1.4;margin:0;overflow-wrap:anywhere;color:var(--muted)}
+.wish-link{color:var(--purple);font-size:12px;font-weight:700;overflow-wrap:anywhere}
+.wish-card-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto;padding-top:7px}
+.wish-card-actions .btn{min-height:37px;padding:7px 3px;font-size:11px;line-height:1.2;border-radius:11px}
+.wish-card-actions .wish-remove{color:var(--red);border-color:color-mix(in srgb,var(--red) 35%,var(--line))}
+.wish-card-actions .wish-complete{grid-column:1/-1;min-height:40px}
+.wish-share{padding:7px 2px;text-align:center;white-space:normal;line-height:1.3;font-size:11px}
+.wish-done .wish-cover img{filter:saturate(.75)}
+@media(max-width:760px){
+ .top-actions{gap:5px;flex-shrink:0}
+ .top-actions .glass-top-icon{width:35px;height:35px;flex-basis:35px;border-radius:12px}
+ .top-actions .glass-top-icon svg{width:20px;height:20px}
+ .top-actions .profile-avatar{width:30px;height:30px;flex-basis:30px}
+ .mobile-brand{min-width:0;gap:6px}
+ .mobile-brand b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .glass-selected-range{padding:11px 9px}
+ .glass-selected-range b{font-size:12px}
+ .glass-wish-grid,.family-wish-grid:has(.glass-wish-tile){gap:9px}
+ .glass-wish-tile .family-wish-copy{padding:10px}
+ .glass-wish-tile .family-wish-copy>b{font-size:14px}
+ .wish-card-actions .btn{font-size:10px}
+ .wish-photo-preview{max-height:170px}
+}
+@media(max-width:340px){.top-actions .glass-top-icon{width:31px;height:31px;flex-basis:31px}.top-actions{gap:4px}.glass-wish-grid,.family-wish-grid:has(.glass-wish-tile){grid-template-columns:1fr}}
